@@ -38,7 +38,8 @@ test('de naam van het goede doel is overal ingevuld', () => {
 });
 
 test('de teksten van het vorige programma zijn weg', () => {
-  const oud = [/\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
+  // Hans staat er sinds 1 december 2026 weer, maar alleen als gastheer: Zanger Hans. Het oude programma met de laaiklep blijft weg.
+  const oud = [/(?<!Zanger )\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
     /26(\s|&nbsp;)november/i, /veiling van de eerste rij/i, /onder de hamer/i, /winstoogmerk/i, /1\.600,-/, /2\.400,-/, /eerste-rij/, /\/beheer/, /dertig adressen/i];
   for (const [pad, inhoud] of bestanden) for (const patroon of oud) assert.ok(!patroon.test(inhoud), `in ${pad} staat nog ${patroon}`);
 });
@@ -168,6 +169,16 @@ test('de ticketshop wordt ingesloten met de code van Weeztix', () => {
   assert.ok(js.indexOf('shop.appendChild(frame)') < js.indexOf('s.src = WEEZTIX_SCRIPT'), 'het vak staat er voordat het script laadt');
 });
 
+test('na de verkoopstart staat er nergens meer dat de verkoop nog moet beginnen', () => {
+  const js = bestanden.find(([p]) => p === 'home.js')[1];
+  // Elke vaste zin over de start staat in een vak met de klasse voorstart of startmelding; het script verbergt die op het startmoment.
+  const zonder = home.replace(/<span class="voorstart">[\s\S]*?<\/span>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
+  const rest = plat(zonder.replace(/<div class="nognet"[\s\S]*?<\/form>[\s\S]*?<\/div>/, ''));
+  assert.ok(!/De verkoop start op dinsdag/.test(rest), 'buiten het wachtblok staat geen losse zin meer over de start');
+  assert.ok(!/vanaf dinsdag 1 december 2026/.test(rest), 'ook de zin bij Wat is het valt weg na de start');
+  assert.match(js, /querySelectorAll\('\.voorstart'\)/, 'het script verbergt de zinnen op het startmoment');
+});
+
 test('de feedback van de federatie: de avond verkoopt zichzelf, het doel staat er kort en goed', () => {
   const t = plat(home);
   // De opening: één boodschap en één knop, zonder de verkoopregel, zonder het bedrag voor het doel.
@@ -201,4 +212,13 @@ test('de formulieren lopen via Netlify Forms', () => {
   assert.match(home, /<form[^>]*name="contact"[^>]*data-netlify="true"/);
   assert.match(home, /<form[^>]*name="verkoopstart"[^>]*data-netlify="true"/);
   assert.ok(plat(home).includes('info@veurpruuve.nl'));
+});
+
+test('de gastheer heet overal Zanger Hans x Joël Borelli', () => {
+  // Het management van Joël Borelli vroeg op 30 november 2026 om hem als Zanger Hans te noemen, eventueel als Zanger Hans x Joël Borelli.
+  for (const [naam, tekst] of [['index.html', home], ['spelregels.html', spelregels]]) {
+    assert.ok(tekst.includes('Zanger Hans x Joël Borelli'), `${naam} noemt de gastheer bij de afgesproken naam`);
+    assert.ok(!/(?<!Zanger Hans x )Joël Borelli/.test(tekst), `${naam} noemt Joël Borelli nergens zonder Zanger Hans`);
+    assert.ok(!/Joël(?! Borelli)/.test(tekst), `${naam} noemt hem nergens alleen bij zijn voornaam`);
+  }
 });

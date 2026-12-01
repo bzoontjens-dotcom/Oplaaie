@@ -17,7 +17,7 @@ De zakelijke carnavalsavond van Lampegat. Donderdag 4 februari 2027, Bavaria Bie
 
 Veurpruuve is de zakelijke carnavalsavond van Lampegat, op de donderdag voor carnaval. Alleen voor bedrijven en hun gasten. Een dag voordat 3 Uurkes Vurraf begint, gaan wij al veurpruuve.
 
-Donderdag 4 februari 2027 in de Bavaria Bierhal op het Stadhuisplein in Eindhoven. Inloop vanaf 16.00 uur, het programma begint om 17.00 uur en om 21.00 uur is Veurpruuve afgelopen. De gastheer is Joël Borelli.
+Donderdag 4 februari 2027 in de Bavaria Bierhal op het Stadhuisplein in Eindhoven. Inloop vanaf 16.00 uur, het programma begint om 17.00 uur en om 21.00 uur is Veurpruuve afgelopen. De gastheer is Zanger Hans x Joël Borelli.
 
 Een eigen tafel voor tien kost € 1.500,- inclusief btw. Een tafel op de eerste rij kost € 2.000,- inclusief btw. Bij alles inbegrepen: drinken tot 21.00 uur, eten, het programma, de garderobe en de toiletten. Na 21.00 uur zijn de drankjes voor eigen rekening.
 
