@@ -80,9 +80,10 @@
    Tot die tijd is het een spelletje:
    - tik op het gordijn en het gaat open; het podium is donker en je vinger of muis is de zaklamp;
    - elke keer staat er iets anders, er zijn elf verrassingen om te vinden;
-   - aan het koord kun je trekken, maar verder dan een kier gaat het niet;
+   - aan het koord kun je trekken, maar verder dan een kier gaat het niet; in die kier knipperen twee ogen;
    - elke dag om 11.11 uur gaat er een golf door de gordijnen;
-   - een roffel bij het gluren, alleen na een tik en uit te zetten. */
+   - een roffel bij het gluren, alleen na een tik en uit te zetten;
+   - buiten beeld staat alles stil, dat spaart de batterij. */
 (function(){
   var doek = document.getElementById('doek');
   if (!doek) return;
@@ -91,26 +92,30 @@
   var kop = document.getElementById('doekKop'), tel = document.getElementById('doekTel');
   var score = document.getElementById('doekScore'), stand = document.getElementById('doekStand');
   var stippen = document.getElementById('doekStippen'), geluidKnop = document.getElementById('doekGeluid');
-  var snippers = document.getElementById('doekConfetti');
+  var snippers = document.getElementById('doekConfetti'), tip = doek.querySelector('.doek-tip');
   var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var muis = window.matchMedia && matchMedia('(hover: hover)').matches;
   var zet = function(naam, waarde){ doek.style.setProperty(naam, waarde); };
+  var TIP_DICHT = muis ? 'Klik om te gluren' : 'Tik om te gluren', TIP_ZOEK = muis ? 'Zoek met je muis' : 'Veeg met je vinger om te zoeken';
+  if (tip) tip.textContent = TIP_DICHT;
 
-  /* --- de elf verrassingen: een tekening en een zin --- */
-  var T = function(binnen){ return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + binnen + '</svg>'; };
+  /* --- de elf verrassingen: een tekening, een zin en een plek (op de vloer, aan de muur of aan het plafond) ---
+     breed = de breedte in procenten van het doek; mik = waar het licht op moet vallen, van boven (0) tot onder (1) */
+  var T = function(binnen, vak){ return '<svg viewBox="' + (vak || '0 0 120 120') + '" aria-hidden="true" focusable="false">' + binnen + '</svg>'; };
   var PUL = function(x, y, b, kleur){ return '<svg x="' + x + '" y="' + y + '" width="' + b + '" height="' + (b * 156 / 170) + '" viewBox="0 0 170 156"' + (kleur ? ' style="filter:drop-shadow(0 0 5px ' + kleur + ')"' : '') + '><use href="#p27-pul"/></svg>'; };
+  var STATAFEL = '<ellipse cx="60" cy="100" rx="50" ry="9" fill="#FAF6EE"/><rect x="56" y="106" width="8" height="80" fill="#9AA3BF"/><ellipse cx="60" cy="190" rx="28" ry="6" fill="#5B6587"/>';
   var VONDSTEN = [
-    { zin: 'Goeie vraag.', beeld: T('<text x="60" y="104" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="118" fill="#F07D1A">?</text>') },
-    { zin: 'We zijn nog aan het poetsen.', beeld: T('<path d="M72 8 52 76" stroke="#C99A5B" stroke-width="6" stroke-linecap="round"/><path d="M36 76h34l8 34H26z" fill="#F2C14E"/><path d="M38 86l-3 24M48 86l-1 24M58 86l1 24M67 86l4 24" stroke="#B8862B" stroke-width="2"/><path d="M80 74h30l-4 36H84z" fill="#3B66CF"/><path d="M80 74q15-24 30 0" fill="none" stroke="#FAF6EE" stroke-width="3"/>') },
-    { zin: 'Nee, nog steeds niet.', beeld: T('<rect x="56" y="56" width="8" height="58" fill="#C99A5B"/><rect x="10" y="12" width="100" height="50" rx="7" fill="#FAF6EE" stroke="#F07D1A" stroke-width="5"/><text x="60" y="50" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="34" fill="#0E1D4A">Nee.</text>') },
-    { zin: 'Proost. Maar je ziet nog niks.', beeld: T(PUL(8, 12, 108)) },
-    { zin: 'De blazers stemmen nog.', beeld: T('<rect x="6" y="58" width="14" height="12" rx="3" fill="#B8862B"/><path d="M18 56h44l44-28v72L62 72H18z" fill="#F2C14E"/><path d="M106 28v72" stroke="#B8862B" stroke-width="5" stroke-linecap="round"/><rect x="34" y="46" width="7" height="12" rx="2" fill="#B8862B"/><rect x="46" y="46" width="7" height="12" rx="2" fill="#B8862B"/><circle cx="30" cy="22" r="6" fill="#FAF6EE"/><path d="M36 22V4l12 4" fill="none" stroke="#FAF6EE" stroke-width="3"/>') },
-    { zin: 'De discobal hangt al.', beeld: T('<path d="M60 0v26" stroke="#FAF6EE" stroke-width="3"/><circle cx="60" cy="66" r="40" fill="#9FB4E8"/><path d="M20 66h80M26 46h68M26 86h68M60 26v80M40 31q-14 35 0 70M80 31q14 35 0 70" fill="none" stroke="#3B66CF" stroke-width="2.5"/><path d="M44 44l10 4-4 10-10-4z" fill="#FAF6EE"/><path d="M104 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7D77A"/>') },
-    { zin: 'De lichtman is nog bezig.', beeld: T('<path d="M36 116 52 22M88 116 72 22" stroke="#C99A5B" stroke-width="6" stroke-linecap="round"/><path d="M40 96h44M43 76h38M46 56h32M49 38h26" stroke="#C99A5B" stroke-width="5"/><circle cx="62" cy="14" r="11" fill="#F7D77A"/><path d="M40 8l-10-5M84 8l10-5M62-2v-8" stroke="#F7D77A" stroke-width="3" stroke-linecap="round"/>') },
-    { zin: 'De confetti ligt klaar.', beeld: T('<path d="M34 56q26-14 52 0l8 56H26z" fill="#C99A5B"/><path d="M40 56q20 8 40 0" fill="none" stroke="#8A6534" stroke-width="4"/><rect x="24" y="30" width="9" height="13" rx="2" fill="#F07D1A" transform="rotate(-20 28 36)"/><rect x="52" y="14" width="9" height="13" rx="2" fill="#FAF6EE" transform="rotate(15 56 20)"/><rect x="82" y="28" width="9" height="13" rx="2" fill="#3B66CF" transform="rotate(35 86 34)"/><rect x="68" y="38" width="8" height="12" rx="2" fill="#F2C14E" transform="rotate(-30 72 44)"/><rect x="40" y="38" width="8" height="12" rx="2" fill="#D3262D" transform="rotate(25 44 44)"/><rect x="96" y="8" width="8" height="12" rx="2" fill="#F07D1A" transform="rotate(-10 100 14)"/><rect x="12" y="8" width="8" height="12" rx="2" fill="#F2C14E" transform="rotate(40 16 14)"/>') },
-    { zin: 'De microfoon staat er al.', beeld: T('<path d="M60 52v56M36 112h48" stroke="#9AA3BF" stroke-width="6" stroke-linecap="round"/><rect x="50" y="40" width="20" height="18" rx="4" fill="#5B6587"/><circle cx="60" cy="26" r="20" fill="#C9CFE2"/><path d="M42 20h36M41 30h38M52 8v36M68 8v36" stroke="#5B6587" stroke-width="2.5"/>') },
-    { zin: 'Tien aan tafel. De elfde viert thuis mee.', beeld: T([0, 1, 2, 3, 4].map(function(n){ return PUL(4 + n * 21, 22, 26) + PUL(4 + n * 21, 50, 26); }).join('') + PUL(41, 80, 40, '#FF9636')) },
-    { zin: 'Even een worstenbroodje halen.', beeld: T('<ellipse cx="60" cy="88" rx="54" ry="14" fill="#FAF6EE"/><ellipse cx="60" cy="86" rx="40" ry="8" fill="#E7DFCF"/><rect x="18" y="52" width="84" height="34" rx="17" fill="#C98A3C"/><path d="M24 62q36-16 72 0" fill="none" stroke="#E2AE62" stroke-width="5" stroke-linecap="round"/><path d="M40 60l6 16M58 57l6 18M76 60l6 16" stroke="#9A6424" stroke-width="3" stroke-linecap="round"/>') }
+    { zin: 'Goeie vraag.', plek: 'muur', breed: 30, mik: .5, beeld: T('<text x="60" y="104" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="118" fill="#F07D1A">?</text>') },
+    { zin: 'We zijn nog aan het poetsen.', plek: 'vloer', breed: 34, mik: .6, beeld: T('<path d="M72 8 52 76" stroke="#C99A5B" stroke-width="6" stroke-linecap="round"/><path d="M36 76h34l8 34H26z" fill="#F2C14E"/><path d="M38 86l-3 24M48 86l-1 24M58 86l1 24M67 86l4 24" stroke="#B8862B" stroke-width="2"/><path d="M80 74h30l-4 36H84z" fill="#3B66CF"/><path d="M80 74q15-24 30 0" fill="none" stroke="#FAF6EE" stroke-width="3"/>', '0 0 120 112') },
+    { zin: 'Nee, nog steeds niet.', plek: 'vloer', breed: 36, mik: .3, beeld: T('<rect x="56" y="56" width="8" height="60" fill="#C99A5B"/><rect x="10" y="12" width="100" height="50" rx="7" fill="#FAF6EE" stroke="#F07D1A" stroke-width="5"/><text x="60" y="50" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="34" fill="#0E1D4A">Nee.</text>', '0 6 120 110') },
+    { zin: 'Proost. Maar je ziet nog niks.', plek: 'vloer', breed: 30, mik: .3, beeld: T(PUL(24, 30, 72) + STATAFEL, '0 26 120 172') },
+    { zin: 'De blazers stemmen nog.', plek: 'muur', breed: 36, mik: .5, beeld: T('<rect x="6" y="58" width="14" height="12" rx="3" fill="#B8862B"/><path d="M18 56h44l44-28v72L62 72H18z" fill="#F2C14E"/><path d="M106 28v72" stroke="#B8862B" stroke-width="5" stroke-linecap="round"/><rect x="34" y="46" width="7" height="12" rx="2" fill="#B8862B"/><rect x="46" y="46" width="7" height="12" rx="2" fill="#B8862B"/><circle cx="30" cy="22" r="6" fill="#FAF6EE"/><path d="M36 22V4l12 4" fill="none" stroke="#FAF6EE" stroke-width="3"/>', '0 0 120 104') },
+    { zin: 'De discobal hangt al.', plek: 'plafond', breed: 32, mik: .76, beeld: T('<path d="M60-70v96" stroke="#FAF6EE" stroke-width="3"/><circle cx="60" cy="66" r="40" fill="#9FB4E8"/><path d="M20 66h80M26 46h68M26 86h68M60 26v80M40 31q-14 35 0 70M80 31q14 35 0 70" fill="none" stroke="#3B66CF" stroke-width="2.5"/><path d="M44 44l10 4-4 10-10-4z" fill="#FAF6EE"/><path d="M104 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F7D77A"/>', '0 -70 120 180') },
+    { zin: 'De lichtman is nog bezig.', plek: 'vloer', breed: 34, mik: .4, beeld: T('<path d="M36 116 52 22M88 116 72 22" stroke="#C99A5B" stroke-width="6" stroke-linecap="round"/><path d="M40 96h44M43 76h38M46 56h32M49 38h26" stroke="#C99A5B" stroke-width="5"/><circle cx="62" cy="14" r="11" fill="#F7D77A"/><path d="M40 8l-10-5M84 8l10-5M62-2v-8" stroke="#F7D77A" stroke-width="3" stroke-linecap="round"/>', '0 -14 120 134') },
+    { zin: 'De confetti ligt klaar.', plek: 'vloer', breed: 34, mik: .55, beeld: T('<path d="M34 56q26-14 52 0l8 56H26z" fill="#C99A5B"/><path d="M40 56q20 8 40 0" fill="none" stroke="#8A6534" stroke-width="4"/><rect x="24" y="30" width="9" height="13" rx="2" fill="#F07D1A" transform="rotate(-20 28 36)"/><rect x="52" y="14" width="9" height="13" rx="2" fill="#FAF6EE" transform="rotate(15 56 20)"/><rect x="82" y="28" width="9" height="13" rx="2" fill="#3B66CF" transform="rotate(35 86 34)"/><rect x="68" y="38" width="8" height="12" rx="2" fill="#F2C14E" transform="rotate(-30 72 44)"/><rect x="40" y="38" width="8" height="12" rx="2" fill="#D3262D" transform="rotate(25 44 44)"/><rect x="96" y="8" width="8" height="12" rx="2" fill="#F07D1A" transform="rotate(-10 100 14)"/><rect x="12" y="8" width="8" height="12" rx="2" fill="#F2C14E" transform="rotate(40 16 14)"/>', '0 0 120 113') },
+    { zin: 'De microfoon staat er al.', plek: 'vloer', breed: 28, mik: .3, beeld: T('<path d="M60 52v56M36 112h48" stroke="#9AA3BF" stroke-width="6" stroke-linecap="round"/><rect x="50" y="40" width="20" height="18" rx="4" fill="#5B6587"/><circle cx="60" cy="26" r="20" fill="#C9CFE2"/><path d="M42 20h36M41 30h38M52 8v36M68 8v36" stroke="#5B6587" stroke-width="2.5"/>', '0 2 120 114') },
+    { zin: 'Tien aan tafel. De elfde viert thuis mee.', plek: 'vloer', breed: 44, mik: .5, beeld: T('<path d="M3 20v97M113 20v97" stroke="#8A6534" stroke-width="4" stroke-linecap="round"/><path d="M3 47h110M3 75h110" stroke="#C99A5B" stroke-width="4"/>' + [0, 1, 2, 3, 4].map(function(n){ return PUL(7 + n * 20.5, 22, 25) + PUL(7 + n * 20.5, 50, 25); }).join('') + PUL(41, 81, 39, '#FF9636'), '0 16 120 103') },
+    { zin: 'Even een worstenbroodje halen.', plek: 'vloer', breed: 30, mik: .3, beeld: T('<ellipse cx="60" cy="92" rx="44" ry="8" fill="#E7DFCF"/><rect x="22" y="60" width="76" height="30" rx="15" fill="#C98A3C"/><path d="M28 70q32-14 64 0" fill="none" stroke="#E2AE62" stroke-width="5" stroke-linecap="round"/><path d="M42 68l5 14M58 65l5 16M74 68l5 14" stroke="#9A6424" stroke-width="3" stroke-linecap="round"/>' + STATAFEL, '0 50 120 148') }
   ];
   var ELF = VONDSTEN.length;
 
@@ -122,12 +127,14 @@
   try { geluid = localStorage.getItem('vp-geluid') !== '0'; } catch (e) {}
 
   var toonStand = function(){
+    geluidKnop.classList.toggle('stil', !geluid);
+    geluidKnop.setAttribute('aria-label', geluid ? 'Zet het geluid uit' : 'Zet het geluid aan');
     if (!score) return;
     score.hidden = false;
     stippen.innerHTML = VONDSTEN.map(function(v, n){ return '<i' + (n < gezien.length ? ' class="aan"' : '') + '></i>'; }).join('');
-    if (gezien.length >= ELF) stand.innerHTML = '<b>Alle elf gevonden.</b> Jij bent klaar voor Veurpruuve. <a href="#bestellen">Bestel je tafel</a>';
-    else stand.innerHTML = '<b>' + gezien.length + ' van de 11</b> verrassingen gevonden. Tik op het gordijn en zoek met je ' + (muis ? 'muis' : 'vinger') + ', of trek aan het koord.';
-    geluidKnop.textContent = geluid ? 'Geluid uit' : 'Geluid aan';
+    if (gezien.length >= ELF) stand.innerHTML = '<b>Alle elf gevonden.</b> Jij bent klaar voor Veurpruuve.<br><a class="btn bestel" href="#bestellen">Bestel je tafel</a>';
+    else if (!gezien.length) stand.innerHTML = '<b>0 van de 11</b> gevonden. ' + (muis ? 'Klik op het gordijn en zoek met je muis.' : 'Tik op het gordijn en zoek met je vinger.') + ' Of trek aan het koord.';
+    else stand.innerHTML = '<b>' + gezien.length + ' van de 11</b> gevonden.';
   };
   geluidKnop.addEventListener('click', function(){ geluid = !geluid; try { localStorage.setItem('vp-geluid', geluid ? '1' : '0'); } catch (e) {} toonStand(); });
 
@@ -179,7 +186,9 @@
   var dicht = function(){
     open = false; clearTimeout(klok); clearTimeout(hintKlok);
     doek.classList.remove('kier', 'gevonden', 'hint'); zet('--o', 0);
+    if (tip) tip.textContent = TIP_DICHT;
   };
+  // Een open doek houdt het scrollen met je vinger tegen. Daarom valt het snel weer dicht als je niets doet.
   var straks = function(ms){ clearTimeout(klok); klok = setTimeout(dicht, ms); };
   var gevonden = function(){
     if (raak) return;
@@ -189,53 +198,60 @@
     if (nieuw) { gezien.push(nu); bewaar(); }
     toonStand();
     if (nieuw && gezien.length === ELF) { fanfare(); confetti(70); straks(5200); }
-    else { ting(); straks(3200); }
+    else { ting(); straks(3600); }
   };
   var licht = function(x, y){
     var r = doek.getBoundingClientRect();
     zet('--mx', (x - r.left) + 'px'); zet('--my', (y - r.top) + 'px');
     if (!mag || raak) return;
     var dx = x - r.left - vx * r.width, dy = y - r.top - vy * r.height;
-    if (Math.sqrt(dx * dx + dy * dy) < r.width * .2) gevonden();
+    if (Math.sqrt(dx * dx + dy * dy) < r.width * .19) gevonden();
   };
   var gluur = function(e){
     var r = doek.getBoundingClientRect(), vrij = [];
     for (var n = 0; n < ELF; n++) if (gezien.indexOf(n) < 0) vrij.push(n);
     var kies = vrij.length ? vrij : VONDSTEN.map(function(v, n){ return n; }).filter(function(n){ return n !== nu; });
     nu = kies[Math.floor(Math.random() * kies.length)];
-    vx = .36 + Math.random() * .28; vy = .26 + Math.random() * .34;
-    vondst.innerHTML = VONDSTEN[nu].beeld; zet('--vx', vx * 100 + '%'); zet('--vy', vy * 100 + '%');
-    zin.textContent = ''; zet('--r', Math.round(r.width * .3) + 'px');
+    var v = VONDSTEN[nu], links = .17 + v.breed / 200, x = links + Math.random() * (1 - 2 * links);
+    var y = v.plek === 'vloer' ? .74 + Math.random() * .07 : v.plek === 'plafond' ? 0 : .3 + Math.random() * .2;
+    vondst.className = 'doek-vondst ' + v.plek; vondst.innerHTML = v.beeld;
+    zet('--vx', x * 100 + '%'); zet('--vy', y * 100 + '%'); zet('--vb', v.breed + '%');
+    // waar het licht op moet vallen: het midden van de tekening, of het punt dat bij de tekening hoort
+    var vr = vondst.getBoundingClientRect();
+    vx = (vr.left + vr.width / 2 - r.left) / r.width; vy = (vr.top + vr.height * v.mik - r.top) / r.height;
+    zin.textContent = ''; zet('--r', Math.round(r.width * .27) + 'px');
     open = true; raak = false; mag = false;
     doek.classList.remove('gevonden', 'hint'); doek.classList.add('kier'); zet('--o', 1);
+    if (tip) tip.textContent = TIP_ZOEK;
     roffel();
     var metToetsen = !e || e.detail === 0;
-    if (metToetsen || rustig) { zet('--mx', '50%'); zet('--my', '12%'); }
+    if (metToetsen || rustig) { zet('--mx', '50%'); zet('--my', '30%'); }
     else licht(e.clientX, e.clientY);
     setTimeout(function(){
       if (!open) return;
       mag = true;
       if (metToetsen || rustig) {
         // zonder muis of vinger zoekt het licht zelf
-        var t0 = null, x0 = r.left + r.width * .5, y0 = r.top + r.height * .12;
+        var t0 = null;
         var loop = function(t){
           if (!open || raak) return;
           t0 = t0 || t; var d = Math.min(1, (t - t0) / 900), rr = doek.getBoundingClientRect();
-          licht(rr.left + rr.width * (.5 + (vx - .5) * d), rr.top + rr.height * (.12 + (vy - .12) * d));
+          licht(rr.left + rr.width * (.5 + (vx - .5) * d), rr.top + rr.height * (.3 + (vy - .3) * d));
           if (d < 1) requestAnimationFrame(loop);
         };
         if (rustig) gevonden(); else requestAnimationFrame(loop);
       }
     }, 650);
-    hintKlok = setTimeout(function(){ if (open && !raak) doek.classList.add('hint'); }, 4200);
-    straks(9000);
+    hintKlok = setTimeout(function(){ if (open && !raak) doek.classList.add('hint'); }, 5000);
+    straks(metToetsen ? 6000 : 4200);
   };
+  var beweeg = function(e){ if (!open) return; licht(e.clientX, e.clientY); if (!raak) straks(3000); };
   kijk.addEventListener('click', function(e){ if (!open) gluur(e); });
-  kijk.addEventListener('pointerdown', function(e){ if (open) { licht(e.clientX, e.clientY); if (!raak) straks(9000); } });
-  kijk.addEventListener('pointermove', function(e){ if (open) { licht(e.clientX, e.clientY); } });
+  kijk.addEventListener('pointerdown', beweeg);
+  kijk.addEventListener('pointermove', beweeg);
 
   /* --- het koord --- */
-  var y0 = null, ver = 0, ho = false, geschud = false, kopKlok;
+  var y0 = null, ver = 0, ho = false, geschud = false, getrokken = false, kopKlok;
   var zegt = function(tekst){ kop.textContent = tekst; clearTimeout(kopKlok); };
   var terug = function(){
     doek.classList.remove('trekt'); doek.classList.add('veert');
@@ -248,30 +264,44 @@
     if (t >= 110 && !ho) { ho = true; zegt('Ho ho.'); toon(660, 660, .1, .07, 'square'); }
     if (t >= 148 && !geschud) { geschud = true; zegt('Afblijven.'); if (!rustig) doek.classList.add('schud'); boing(); }
   };
-  var vanzelf = function(){
-    if (open) dicht();
-    ho = false; geschud = false; doek.classList.remove('veert', 'schud');
-    vondst.innerHTML = '';
-    trek(112); setTimeout(terug, 950);
+  // de ogen in de kier kijken naar je vinger of je muis
+  var kijkNaar = function(x, y){
+    var r = doek.getBoundingClientRect(), dx = (x - r.left - r.width * .5) / (r.width * .5), dy = (y - r.top - r.height * .27) / (r.height * .5);
+    zet('--px', Math.max(-1, Math.min(1, dx))); zet('--py', Math.max(-1, Math.min(1, dy)));
   };
-  koord.addEventListener('pointerdown', function(e){
+  var begin = function(){
     if (open) dicht();
-    y0 = e.clientY; ver = 0; ho = false; geschud = false; clearTimeout(kopKlok);
-    vondst.innerHTML = '';
-    doek.classList.remove('veert', 'schud'); doek.classList.add('trekt');
+    getrokken = true; ho = false; geschud = false; clearTimeout(kopKlok);
+    vondst.innerHTML = ''; koord.classList.remove('zwaai'); doek.classList.remove('veert', 'schud');
+  };
+  var vanzelf = function(){ begin(); zet('--px', .7); zet('--py', .2); trek(112); setTimeout(terug, 1100); };
+  koord.addEventListener('pointerdown', function(e){
+    begin(); y0 = e.clientY; ver = 0; doek.classList.add('trekt'); kijkNaar(e.clientX, e.clientY);
     try { koord.setPointerCapture(e.pointerId); } catch (x) {}
     e.preventDefault();
   });
-  koord.addEventListener('pointermove', function(e){ if (y0 === null) return; var d = e.clientY - y0; ver = Math.max(ver, d); trek(d); });
+  koord.addEventListener('pointermove', function(e){ if (y0 === null) return; var d = e.clientY - y0; ver = Math.max(ver, d); trek(d); kijkNaar(e.clientX, e.clientY); });
   var los = function(){ if (y0 === null) return; y0 = null; if (ver < 6) { doek.classList.remove('trekt'); vanzelf(); } else terug(); };
   koord.addEventListener('pointerup', los); koord.addEventListener('pointercancel', los);
   koord.addEventListener('click', function(e){ if (e.detail === 0) vanzelf(); });
+
+  /* --- in beeld of niet: buiten beeld staat alles stil --- */
+  var inBeeld = true;
+  if ('IntersectionObserver' in window) {
+    inBeeld = false; doek.classList.add('slaapt');
+    new IntersectionObserver(function(items){ inBeeld = items[0].isIntersecting; doek.classList.toggle('slaapt', !inBeeld); if (!inBeeld && open) dicht(); }, { threshold: .05 }).observe(doek);
+  }
+  // Wie nog nooit aan het koord heeft getrokken, ziet het flosje af en toe zwaaien.
+  if (!rustig) setInterval(function(){
+    if (!inBeeld || getrokken || open || y0 !== null) return;
+    koord.classList.add('zwaai'); setTimeout(function(){ koord.classList.remove('zwaai'); }, 1900);
+  }, 7000);
 
   /* --- de klok op het bordje, en elke dag om 11.11 uur een golf --- */
   var OPEN = new Date('2026-12-15T11:11:00+01:00').getTime(), golfDag = '';
   var stuk = function(n, een, meer){ return n + ' ' + (n === 1 ? een : meer); };
   var golf = function(){
-    if (rustig || open || y0 !== null) return;
+    if (rustig || open || y0 !== null || !inBeeld) return;
     doek.classList.add('golf'); confetti(34);
     setTimeout(function(){ doek.classList.remove('golf'); }, 2700);
   };

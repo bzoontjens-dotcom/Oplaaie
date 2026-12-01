@@ -93,14 +93,23 @@
 /* de rode gordijnen: dicht tot de gastheer bekend is. Een spelletje: gluren met een zaklamp, elf verrassingen, en een koord om aan te trekken. */
 .doek{--o:0;--mx:50%;--my:45%;--r:110px;--trek:0px;--rek:1;position:relative;display:block;width:100%;max-width:420px;aspect-ratio:4/5;margin:28px 0 0;border-radius:14px;overflow:hidden;container-type:inline-size;background:#070F2B;box-shadow:0 18px 40px rgba(14,29,74,.28);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .doek > span{display:block}
-.doek-podium{position:absolute;inset:0;background:linear-gradient(180deg,#1B2B66 0,#0E1D4A 66%,#4A3521 66%,#2C1E12 100%)}
-.doek-vondst{position:absolute;left:var(--vx,50%);top:var(--vy,45%);width:38%;transform:translate(-50%,-50%)}
+.doek-podium{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(20,10,4,.35) 46px 48px) 0 66%/100% 34% no-repeat,linear-gradient(180deg,#1B2B66 0,#0E1D4A 66%,#5A4026 66%,#2C1E12 100%)}
+.doek-vondst{position:absolute;left:var(--vx,50%);top:var(--vy,45%);width:var(--vb,36%);transform:translate(-50%,-50%)}
+.doek-vondst.vloer{transform:translate(-50%,-100%)}
+.doek-vondst.plafond{transform:translate(-50%,0)}
 .doek-vondst svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 6px rgba(4,8,24,.55))}
-.doek-donker{position:absolute;inset:0;z-index:2;background:radial-gradient(circle var(--r) at var(--mx) var(--my),rgba(255,214,150,.10) 0,rgba(4,8,24,0) 45%,rgba(4,8,24,.95) 100%);transition:opacity .5s}
-.doek.hint .doek-donker{opacity:.8}
+.doek-donker{position:absolute;inset:0;z-index:2;background:radial-gradient(circle var(--r) at var(--mx) var(--my),rgba(255,224,170,.16) 0,rgba(255,214,150,.05) 52%,rgba(3,6,18,.995) 100%);transition:opacity .5s}
+.doek.hint .doek-donker{opacity:.86}
+.doek.trekt .doek-donker,.doek.veert .doek-donker{background:rgba(3,6,18,.995)}
 .doek.gevonden .doek-donker{opacity:0}
-.doek-zin{position:absolute;left:19%;right:19%;bottom:7%;z-index:3;text-align:center;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1.05;color:var(--ivoor);text-shadow:0 2px 6px rgba(4,8,24,.9);opacity:0;transition:opacity .4s}
+.doek-zin{position:absolute;left:15%;right:15%;bottom:0;z-index:3;padding:26px 8px 20px;background:linear-gradient(180deg,rgba(3,6,18,0),rgba(3,6,18,.82) 42%);text-align:center;font-family:var(--hand);font-weight:700;font-size:27px;font-size:clamp(22px,7.4cqw,29px);line-height:1.05;color:var(--ivoor);opacity:0;transition:opacity .4s}
 .doek.gevonden .doek-zin{opacity:1}
+/* twee ogen in het donker, alleen als je aan het koord trekt */
+.doek-ogen{position:absolute;z-index:3;left:50%;top:27%;display:flex!important;gap:9px;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s}
+.doek.trekt .doek-ogen,.doek.veert .doek-ogen{opacity:1}
+.doek-ogen i{position:relative;width:22px;height:29px;border-radius:50%;background:var(--ivoor);animation:doekknipper 3.4s infinite}
+.doek-ogen i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#070F2B;transform:translate(calc(var(--px,0)*5px),calc(var(--py,0)*7px))}
+.doek.schud .doek-ogen i{animation:none;transform:scale(1.3)}
 .doek-gordijn{position:absolute;z-index:4;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#6E0B10 0,#A5141C 7%,#D3262D 12%,#B3261E 16%,#7C0D13 22%,#5E090E 25%);transform:scaleX(calc(1 - .7*var(--o)));transition:transform .9s cubic-bezier(.6,.05,.25,1);animation:doekwaai 5s ease-in-out infinite}
 .doek-gordijn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#F2C14E 0 5px,#B8862B 5px 8px);border-top:3px solid #F7D77A}
 .doek-gordijn.links{left:0;transform-origin:0 0;box-shadow:inset -14px 0 18px rgba(40,2,5,.55),inset 0 -26px 30px rgba(40,2,5,.55)}
@@ -109,14 +118,15 @@
 .doek.veert .doek-gordijn{transition:transform .7s cubic-bezier(.3,1.9,.5,1)}
 .doek-kap{position:absolute;z-index:5;left:0;right:0;top:0;height:15%;background:radial-gradient(ellipse at 50% 0,#9C1119 0,#7C0D13 68%,transparent 70%) 0 0/20% 100% repeat-x,linear-gradient(180deg,#5E090E 0,#7C0D13 46%,transparent 47%);filter:drop-shadow(0 6px 6px rgba(20,0,2,.5))}
 .doek-kap::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(90deg,#F2C14E 0 10px,#B8862B 10px 14px)}
-.doek-bord{position:absolute;z-index:6;left:46%;top:57%;width:76%;transform:translate(-50%,-50%) rotate(-3deg);padding:14px 8px 16px;border-radius:10px;background:var(--ivoor);color:var(--ink);text-align:center;box-shadow:0 10px 22px rgba(20,0,2,.45);transition:transform .9s cubic-bezier(.6,.05,.25,1);pointer-events:none}
-.doek-bord .hand{display:block;font-family:var(--hand);font-weight:700;font-size:46px;font-size:clamp(34px,12.4cqw,46px);line-height:1;color:var(--rood)}
-.doek-wanneer{display:block;margin-top:6px;font-weight:700;font-size:15px;font-size:clamp(11.5px,4cqw,15px);line-height:1.3;white-space:nowrap}
-.doek-tel{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed rgba(14,29,74,.22);font-weight:800;font-size:14px;font-size:clamp(10.5px,3.7cqw,14px);line-height:1.3;color:var(--blauw);font-variant-numeric:tabular-nums;white-space:nowrap}
+.doek-bord{position:absolute;z-index:6;left:41%;top:57%;width:70%;transform:translate(-50%,-50%) rotate(-3deg);padding:14px 8px 16px;border-radius:10px;background:var(--ivoor);color:var(--ink);text-align:center;box-shadow:0 10px 22px rgba(20,0,2,.45);transition:transform .9s cubic-bezier(.6,.05,.25,1);pointer-events:none}
+.doek-bord .hand{display:block;font-family:var(--hand);font-weight:700;font-size:46px;font-size:clamp(32px,11.6cqw,44px);line-height:1;color:var(--rood)}
+.doek-wanneer{display:block;margin-top:6px;font-weight:700;font-size:15px;font-size:clamp(11px,3.75cqw,14.5px);line-height:1.3;white-space:nowrap}
+.doek-tel{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed rgba(14,29,74,.22);font-weight:800;font-size:14px;font-size:clamp(10px,3.45cqw,13.5px);line-height:1.3;color:var(--blauw);font-variant-numeric:tabular-nums;white-space:nowrap}
 .doek-tel:empty{display:none}
 .doek-tip{position:absolute;z-index:6;left:0;right:0;bottom:22px;text-align:center;font-weight:700;font-size:13px;letter-spacing:.04em;color:#F7D77A;text-shadow:0 1px 3px rgba(20,0,2,.8);transition:opacity .3s;pointer-events:none}
 .doek.kier .doek-bord{transform:translate(-50%,190%) rotate(2deg)}
-.doek.kier .doek-tip,.doek.trekt .doek-tip{opacity:0}
+.doek.kier .doek-tip{bottom:auto;top:17%}
+.doek.gevonden .doek-tip,.doek.trekt .doek-tip,.doek.veert .doek-tip{opacity:0}
 /* de knop over het hele doek: tikken is gluren, daarna volgt het licht je vinger of je muis */
 .doek-kijk{position:absolute;inset:0;z-index:7;margin:0;padding:0;border:0;border-radius:14px;background:none;cursor:pointer;touch-action:pan-y}
 .doek.kier .doek-kijk{cursor:crosshair;touch-action:none}
@@ -130,27 +140,36 @@
 .doek-kwast::after{content:"";position:absolute;left:1px;top:14px;width:24px;height:36px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(90deg,#F2C14E 0 3px,#B8862B 3px 4px);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
 .doek:not(.trekt) .doek-koord::before,.doek:not(.trekt) .doek-kwast{transition:transform .7s cubic-bezier(.3,1.9,.5,1)}
 @media (hover:hover){.doek:not(.trekt):not(.veert) .doek-koord:hover .doek-kwast{animation:doekkwast .9s ease-in-out infinite}}
+.doek:not(.trekt):not(.veert) .doek-koord.zwaai .doek-kwast{animation:doekkwast .9s ease-in-out 2}
 .doek-confetti{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 .doek-confetti i{position:absolute;top:-4%;width:9px;height:14px;border-radius:2px}
 .doek.schud{animation:doekschud .5s}
 .doek.golf .doek-gordijn{animation:doekgolf 1.2s ease-in-out 2}
 .doek.golf .doek-gordijn.rechts{animation-delay:.15s}
+.doek.slaapt .doek-gordijn,.doek.slaapt .doek-ogen i{animation-play-state:paused}
+@keyframes doekknipper{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes doekwaai{0%,100%{filter:brightness(1);background-position:0 0}50%{filter:brightness(1.07);background-position:7px 0}}
 @keyframes doekschud{0%,100%{transform:none}15%{transform:translateX(-7px) rotate(-1.2deg)}35%{transform:translateX(7px) rotate(1.2deg)}55%{transform:translateX(-5px) rotate(-.8deg)}75%{transform:translateX(4px) rotate(.6deg)}}
 @keyframes doekgolf{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.9)}60%{transform:scaleX(1.02)}}
 @keyframes doekkwast{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(3px) rotate(7deg)}70%{transform:translateY(3px) rotate(-7deg)}}
+/* het geluid aan of uit, in de hoek van het doek */
+.doek-geluid{position:absolute;z-index:8;left:10px;bottom:22px;width:36px;height:36px;margin:0;padding:7px;border:0;border-radius:50%;background:rgba(7,15,43,.55);color:#F7D77A;cursor:pointer}
+.doek-geluid svg{display:block;width:100%;height:100%}
+.doek-geluid .uit,.doek-geluid.stil .aan{display:none}
+.doek-geluid.stil .uit{display:inline}
+.doek-geluid:focus-visible{outline:3px solid var(--oranje);outline-offset:2px}
 /* de stand onder het doek */
-.doek-score{max-width:420px;margin:14px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.doek-score{max-width:420px;margin:14px 0 0}
+.doek-score p{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
 .doek-score b{color:var(--ink)}
-.doek-score a{font-weight:800}
-.doek-stippen{display:flex;gap:6px;margin:9px 0 8px}
+.doek-score .btn{margin-top:12px}
+.doek-stippen{display:flex;gap:6px}
 .doek-stippen i{flex:0 0 auto;width:14px;height:14px;border-radius:50%;border:2px solid var(--oranje);background:transparent;transition:background .3s,transform .3s}
 .doek-stippen i.aan{background:var(--oranje);transform:scale(1.12)}
-.doek-geluid{margin:0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--blauw);text-decoration:underline;cursor:pointer}
 /* bij de bekendmaking: helemaal open, het bordje, het koord en het spel weg */
 .doek.open{--o:1.14}
-.doek.open .doek-bord,.doek.open .doek-tip,.doek.open .doek-donker,.doek.open .doek-kijk,.doek.open .doek-koord{display:none}
-@media (prefers-reduced-motion:reduce){.doek-gordijn,.doek-bord,.doek-kwast,.doek-koord::before{transition:none!important;animation:none!important}.doek.schud{animation:none}}
+.doek.open .doek-bord,.doek.open .doek-tip,.doek.open .doek-donker,.doek.open .doek-kijk,.doek.open .doek-koord,.doek.open .doek-geluid,.doek.open .doek-ogen{display:none!important}
+@media (prefers-reduced-motion:reduce){.doek-gordijn,.doek-bord,.doek-kwast,.doek-koord::before,.doek-ogen i{transition:none!important;animation:none!important}.doek.schud{animation:none}}
 /* links van de tijden loopt een lijn, en daarlangs schuift een pul mee met het scrollen */
 .p27-tijden{position:relative;list-style:none;margin:6px 0 0;padding:0 0 0 54px}
 .p27-tijden::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:4px;border-radius:2px;background:repeating-linear-gradient(180deg,var(--oranje) 0 10px,transparent 10px 18px)}
