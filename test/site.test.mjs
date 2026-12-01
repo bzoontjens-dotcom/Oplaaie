@@ -38,8 +38,7 @@ test('de naam van het goede doel is overal ingevuld', () => {
 });
 
 test('de teksten van het vorige programma zijn weg', () => {
-  // Hans staat er sinds 1 december 2026 weer, maar alleen als gastheer: Zanger Hans. Het oude programma met de laaiklep blijft weg.
-  const oud = [/(?<!Zanger )\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
+  const oud = [/\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
     /26(\s|&nbsp;)november/i, /veiling van de eerste rij/i, /onder de hamer/i, /winstoogmerk/i, /1\.600,-/, /2\.400,-/, /eerste-rij/, /\/beheer/, /dertig adressen/i];
   for (const [pad, inhoud] of bestanden) for (const patroon of oud) assert.ok(!patroon.test(inhoud), `in ${pad} staat nog ${patroon}`);
 });
@@ -58,7 +57,7 @@ test('het aanbod en de prijzen kloppen, inclusief btw', () => {
 
 test('de vaste regels staan erin', () => {
   const t = plat(home);
-  for (const regel of ['Wij pruuve veur, heel Lampegat viert mee.', 'Tien aan tafel. De elfde viert thuis mee.', 'Een dag voordat 3 Uurkes Vurraf begint, gaan wij al veurpruuve.', 'Joël Borelli praat de avond aan elkaar en zingt hem uit.'])
+  for (const regel of ['Wij pruuve veur, heel Lampegat viert mee.', 'Tien aan tafel. De elfde viert thuis mee.', 'Een dag voordat 3 Uurkes Vurraf begint, gaan wij al veurpruuve.'])
     assert.ok(t.includes(regel), 'ontbreekt: ' + regel);
   const tafel = home.slice(home.indexOf('<div class="pullen">'), home.indexOf('<div class="blad">'));
   assert.equal((tafel.match(/<svg class="pul"/g) || []).length, 10, 'er staan tien pullen op tafel');
@@ -214,11 +213,9 @@ test('de formulieren lopen via Netlify Forms', () => {
   assert.ok(plat(home).includes('info@veurpruuve.nl'));
 });
 
-test('de gastheer heet overal Zanger Hans x Joël Borelli', () => {
-  // Het management van Joël Borelli vroeg op 30 november 2026 om hem als Zanger Hans te noemen, eventueel als Zanger Hans x Joël Borelli.
-  for (const [naam, tekst] of [['index.html', home], ['spelregels.html', spelregels]]) {
-    assert.ok(tekst.includes('Zanger Hans x Joël Borelli'), `${naam} noemt de gastheer bij de afgesproken naam`);
-    assert.ok(!/(?<!Zanger Hans x )Joël Borelli/.test(tekst), `${naam} noemt Joël Borelli nergens zonder Zanger Hans`);
-    assert.ok(!/Joël(?! Borelli)/.test(tekst), `${naam} noemt hem nergens alleen bij zijn voornaam`);
-  }
+test('de gastheer staat nog nergens bij naam', () => {
+  // Op verzoek van het management van de gastheer (1 december 2026) blijven de gordijnen dicht tot de bekendmaking, rond half december 2026.
+  // De tekst met de naam staat klaar in commit d0838ab: bij de bekendmaking zet je die terug en draai je deze test om.
+  for (const [pad, inhoud] of bestanden) for (const patroon of [/\bHans\b/, /Borelli/i, /Jo[ëe]l/i]) assert.ok(!patroon.test(inhoud), `in ${pad} staat ${patroon}`);
+  assert.ok(plat(home).includes('De gordijnen blijven nog even dicht.'), 'op de homepage staat dat de gastheer later bekend wordt');
 });
