@@ -221,6 +221,10 @@ test('de gastheer staat nog nergens bij naam', () => {
   assert.ok(plat(home).includes('Op dinsdag 15 december 2026 om 11.11 uur gaan ze open'), 'de datum van de bekendmaking staat erbij');
   assert.match(home, /<div class="doek" id="doek">/, 'de rode gordijnen hangen er');
   assert.match(home, /<button type="button" class="doek-kijk"/, 'je kunt gluren');
+  // De wegwijzer staat bij Wat is het, niet in de opening: daar hoort één boodschap en één knop.
+  assert.match(home.slice(home.indexOf('id="wat"'), home.indexOf('id="elfde"')), /<a href="#gordijn">Gluur alvast mee<\/a>/, 'bij Wat is het staat een wegwijzer naar de gordijnen');
+  assert.match(home, /id="gordijn"/, 'de gordijnen hebben een eigen adres: /#gordijn');
+  assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('var ONTHULLING = null;'), 'de bekendmaking is nog leeg, dus de naam staat nergens');
   assert.match(home, /<button type="button" class="doek-koord"/, 'er hangt een koord');
   assert.equal((bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].match(/\{ zin: '/g) || []).length, 11, 'er zijn elf verrassingen');
   assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes("new Date('2026-12-15T11:11:00+01:00')"), 'de klok telt af naar de bekendmaking');

@@ -56,6 +56,25 @@ In het blok is ruimte gelaten voor wat nog komt. Zoek in `site/index.html` op `R
 - Een voorbeeld en een foto van het goede doel, in het verhaal bij de elfde.
 - Bij de elfde staat een kaart met een voorbeeld ("Neem iemand van zesentachtig"). Dat is een bedacht voorbeeld, geen bestaand persoon. Een echt voorbeeld van de federatie komt daarvoor in de plaats.
 
+## De rode gordijnen en de bekendmaking van de gastheer
+
+De gastheer is geheim tot dinsdag 15 december 2026 om 11.11 uur. Tot die tijd staat zijn naam nergens in de site; een test bewaakt dat. In het blok over de avond hangen rode gordijnen (`site/index.html` bij "DE RODE GORDIJNEN", de opmaak in `blok.css`, het spel in `blok.js`). Het eigen adres is `/#gordijn`; bij "Wat is het" staat een wegwijzer ernaartoe. In de opening van de pagina staat bewust geen tweede knop.
+
+Het spel:
+
+- Tikken op het gordijn is gluren. Het podium is donker en je vinger of muis is de zaklamp. Wie niets doet, wordt na twee tellen geholpen: het licht zoekt dan zelf.
+- Er zijn elf verrassingen (de lijst `VONDSTEN` in `blok.js`). Wat iemand gevonden heeft, wordt in zijn eigen browser onthouden. Bij alle elf valt er confetti en staat er een knop naar het bestellen.
+- Aan het koord kun je trekken: de gordijnen gaan tot een kier open en veren terug, en in de kier knipperen twee ogen.
+- Elke dag om 11.11 uur gaat er een golf door de gordijnen. Geluid klinkt alleen na een tik en is uit te zetten.
+
+De bekendmaking is al gebouwd. Op de dag zelf:
+
+1. Zet de foto in `site/programma-2027/img/` en vul in `blok.js` de regel `var ONTHULLING = null;` in, bijvoorbeeld `var ONTHULLING = { naam: 'De naam', foto: '/programma-2027/img/gastheer.webp' };`.
+2. Zet de teksten met de naam terug (ze staan in commit d0838ab) en draai de test "de gastheer staat nog nergens bij naam" om.
+3. Zet de site kort voor 11.11 uur live. De gordijnen blijven dicht tot de klok het tijdstip haalt en gaan dan vanzelf open, ook bij wie op dat moment al op de pagina zit. Vanaf het live zetten staat de naam wel al in de bestanden.
+
+Oefenen kan zonder iets te verklappen: zet `?generale=1` achter het adres (meteen open) of `?generale=15` (over vijftien tellen open).
+
 ## De volgorde van de homepage
 
 Sinds 25 november 2026 is de volgorde: de opening, wat is het, de elfde, de avond, de tafels, bestellen, de veelgestelde vragen, de spelregels, contact en een slot met de elfde. De ticketshop staat dus direct onder de prijzen.

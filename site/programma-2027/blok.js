@@ -83,7 +83,9 @@
    - aan het koord kun je trekken, maar verder dan een kier gaat het niet; in die kier knipperen twee ogen;
    - elke dag om 11.11 uur gaat er een golf door de gordijnen;
    - een roffel bij het gluren, alleen na een tik en uit te zetten;
-   - buiten beeld staat alles stil, dat spaart de batterij. */
+   - buiten beeld staat alles stil, dat spaart de batterij;
+   - wie niets doet, wordt geholpen: het licht zoekt dan zelf, zodat elke keer gluren iets oplevert.
+   Op het afgesproken moment gaan de gordijnen echt open: zie ONTHULLING hieronder en de README. */
 (function(){
   var doek = document.getElementById('doek');
   if (!doek) return;
@@ -97,7 +99,17 @@
   var muis = window.matchMedia && matchMedia('(hover: hover)').matches;
   var zet = function(naam, waarde){ doek.style.setProperty(naam, waarde); };
   var TIP_DICHT = muis ? 'Klik om te gluren' : 'Tik om te gluren', TIP_ZOEK = muis ? 'Zoek met je muis' : 'Veeg met je vinger om te zoeken';
-  if (tip) tip.textContent = TIP_DICHT;
+
+  /* --- DE BEKENDMAKING ---
+     Tot het zover is, blijft dit leeg (null). Dan staat de naam nergens in de site.
+     Op de dag zelf vul je het in en zet je de site kort voor het moment live, bijvoorbeeld:
+       var ONTHULLING = { naam: 'De naam', foto: '/programma-2027/img/gastheer.webp' };
+     De gordijnen gaan dan vanzelf open op het tijdstip van OPEN, ook bij wie op dat moment al op de pagina zit. */
+  var ONTHULLING = null;
+  var OPEN = new Date('2026-12-15T11:11:00+01:00').getTime();
+  // Oefenen zonder dat er iets verklapt wordt: ?generale=1 (meteen open) of ?generale=15 (over vijftien tellen).
+  var generale = /[?&]generale=(\d+)/.exec(location.search), proef = false;
+  if (generale) { proef = true; OPEN = Date.now() + (+generale[1] > 1 ? +generale[1] * 1000 : -1); ONTHULLING = ONTHULLING || { naam: 'Naam van de gastheer', foto: '' }; }
 
   /* --- de elf verrassingen: een tekening, een zin en een plek (op de vloer, aan de muur of aan het plafond) ---
      breed = de breedte in procenten van het doek; mik = waar het licht op moet vallen, van boven (0) tot onder (1) */
@@ -121,7 +133,7 @@
 
   /* --- wat je al gevonden hebt, onthouden we in deze browser --- */
   var gezien = [];
-  try { gezien = (JSON.parse(localStorage.getItem('vp-doek')) || []).filter(function(n){ return n >= 0 && n < ELF; }); } catch (e) {}
+  try { gezien = (JSON.parse(localStorage.getItem('vp-doek')) || []).filter(function(n, i, lijst){ return n === Math.floor(n) && n >= 0 && n < ELF && lijst.indexOf(n) === i; }); } catch (e) { gezien = []; }
   var bewaar = function(){ try { localStorage.setItem('vp-doek', JSON.stringify(gezien)); } catch (e) {} };
   var geluid = true;
   try { geluid = localStorage.getItem('vp-geluid') !== '0'; } catch (e) {}
@@ -134,8 +146,11 @@
     stippen.innerHTML = VONDSTEN.map(function(v, n){ return '<i' + (n < gezien.length ? ' class="aan"' : '') + '></i>'; }).join('');
     if (gezien.length >= ELF) stand.innerHTML = '<b>Alle elf gevonden.</b> Jij bent klaar voor Veurpruuve.<br><a class="btn bestel" href="#bestellen">Bestel je tafel</a>';
     else if (!gezien.length) stand.innerHTML = '<b>0 van de 11</b> gevonden. ' + (muis ? 'Klik op het gordijn en zoek met je muis.' : 'Tik op het gordijn en zoek met je vinger.') + ' Of trek aan het koord.';
-    else stand.innerHTML = '<b>' + gezien.length + ' van de 11</b> gevonden.';
+    else stand.innerHTML = '<b>' + gezien.length + ' van de 11</b> gevonden.' + (gezien.length >= 3 ? ' Je tafel al geregeld? <a href="#bestellen">Bestel je tafel</a>' : '');
+    zetTip();
   };
+  // op het dichte gordijn staat wat je kunt doen, en na de eerste vondst hoeveel er nog te vinden zijn
+  var zetTip = function(){ if (tip && !open) tip.textContent = gezien.length && gezien.length < ELF ? 'Nog ' + (ELF - gezien.length) + ' te vinden' : TIP_DICHT; };
   geluidKnop.addEventListener('click', function(){ geluid = !geluid; try { localStorage.setItem('vp-geluid', geluid ? '1' : '0'); } catch (e) {} toonStand(); });
 
   /* --- geluid: gemaakt in de browser, er wordt niets gedownload --- */
@@ -182,30 +197,44 @@
   };
 
   /* --- gluren met de zaklamp --- */
-  var open = false, raak = false, mag = false, nu = -1, vx = 0, vy = 0, klok, hintKlok;
+  var open = false, raak = false, mag = false, nu = -1, vx = 0, vy = 0, lx = 0, ly = 0, klok, zoekKlok;
   var dicht = function(){
-    open = false; clearTimeout(klok); clearTimeout(hintKlok);
-    doek.classList.remove('kier', 'gevonden', 'hint'); zet('--o', 0);
-    if (tip) tip.textContent = TIP_DICHT;
+    open = false; clearTimeout(klok); clearTimeout(zoekKlok);
+    doek.classList.remove('kier', 'gevonden'); zet('--o', 0);
+    zetTip();
   };
-  // Een open doek houdt het scrollen met je vinger tegen. Daarom valt het snel weer dicht als je niets doet.
+  // Een open doek houdt het scrollen met je vinger tegen. Daarom valt het vanzelf weer dicht.
   var straks = function(ms){ clearTimeout(klok); klok = setTimeout(dicht, ms); };
   var gevonden = function(){
     if (raak) return;
-    raak = true; clearTimeout(hintKlok);
+    raak = true; clearTimeout(zoekKlok);
     zin.textContent = VONDSTEN[nu].zin; doek.classList.add('gevonden');
     var nieuw = gezien.indexOf(nu) < 0;
     if (nieuw) { gezien.push(nu); bewaar(); }
     toonStand();
     if (nieuw && gezien.length === ELF) { fanfare(); confetti(70); straks(5200); }
-    else { ting(); straks(3600); }
+    else { ting(); straks(3200); }
   };
   var licht = function(x, y){
     var r = doek.getBoundingClientRect();
-    zet('--mx', (x - r.left) + 'px'); zet('--my', (y - r.top) + 'px');
+    lx = x; ly = y; zet('--mx', (x - r.left) + 'px'); zet('--my', (y - r.top) + 'px');
     if (!mag || raak) return;
     var dx = x - r.left - vx * r.width, dy = y - r.top - vy * r.height;
     if (Math.sqrt(dx * dx + dy * dy) < r.width * .19) gevonden();
+  };
+  // Wie niets doet, wordt geholpen: het licht schuift zelf naar de verrassing. Zo levert elke keer gluren iets op.
+  var zoekZelf = function(){
+    if (!open || raak) return;
+    mag = true;
+    if (rustig) { gevonden(); return; }
+    var x0 = lx, y0 = ly, t0 = null;
+    var loop = function(t){
+      if (!open || raak) return;
+      t0 = t0 || t; var d = Math.min(1, (t - t0) / 800), e = d * (2 - d), r = doek.getBoundingClientRect();
+      licht(x0 + (r.left + vx * r.width - x0) * e, y0 + (r.top + vy * r.height - y0) * e);
+      if (d < 1) requestAnimationFrame(loop); else gevonden();
+    };
+    requestAnimationFrame(loop);
   };
   var gluur = function(e){
     var r = doek.getBoundingClientRect(), vrij = [];
@@ -221,34 +250,25 @@
     vx = (vr.left + vr.width / 2 - r.left) / r.width; vy = (vr.top + vr.height * v.mik - r.top) / r.height;
     zin.textContent = ''; zet('--r', Math.round(r.width * .27) + 'px');
     open = true; raak = false; mag = false;
-    doek.classList.remove('gevonden', 'hint'); doek.classList.add('kier'); zet('--o', 1);
+    doek.classList.remove('gevonden'); doek.classList.add('kier'); zet('--o', 1);
     if (tip) tip.textContent = TIP_ZOEK;
     roffel();
     var metToetsen = !e || e.detail === 0;
-    if (metToetsen || rustig) { zet('--mx', '50%'); zet('--my', '30%'); }
+    if (metToetsen || rustig) licht(r.left + r.width * .5, r.top + r.height * .3);
     else licht(e.clientX, e.clientY);
-    setTimeout(function(){
-      if (!open) return;
-      mag = true;
-      if (metToetsen || rustig) {
-        // zonder muis of vinger zoekt het licht zelf
-        var t0 = null;
-        var loop = function(t){
-          if (!open || raak) return;
-          t0 = t0 || t; var d = Math.min(1, (t - t0) / 900), rr = doek.getBoundingClientRect();
-          licht(rr.left + rr.width * (.5 + (vx - .5) * d), rr.top + rr.height * (.3 + (vy - .3) * d));
-          if (d < 1) requestAnimationFrame(loop);
-        };
-        if (rustig) gevonden(); else requestAnimationFrame(loop);
-      }
-    }, 650);
-    hintKlok = setTimeout(function(){ if (open && !raak) doek.classList.add('hint'); }, 5000);
-    straks(metToetsen ? 6000 : 4200);
+    setTimeout(function(){ if (open) mag = true; }, 650);
+    clearTimeout(zoekKlok); zoekKlok = setTimeout(zoekZelf, metToetsen || rustig ? 700 : 2000);
+    straks(9000);
   };
-  var beweeg = function(e){ if (!open) return; licht(e.clientX, e.clientY); if (!raak) straks(3000); };
+  var beweeg = function(e){
+    if (!open) return;
+    licht(e.clientX, e.clientY);
+    if (!raak) { clearTimeout(zoekKlok); zoekKlok = setTimeout(zoekZelf, 2600); straks(9000); }
+  };
   kijk.addEventListener('click', function(e){ if (!open) gluur(e); });
   kijk.addEventListener('pointerdown', beweeg);
   kijk.addEventListener('pointermove', beweeg);
+  document.addEventListener('keydown', function(e){ if (open && (e.key === 'Escape' || e.key === 'Esc')) dicht(); });
 
   /* --- het koord --- */
   var y0 = null, ver = 0, ho = false, geschud = false, getrokken = false, kopKlok;
@@ -289,7 +309,7 @@
   var inBeeld = true;
   if ('IntersectionObserver' in window) {
     inBeeld = false; doek.classList.add('slaapt');
-    new IntersectionObserver(function(items){ inBeeld = items[0].isIntersecting; doek.classList.toggle('slaapt', !inBeeld); if (!inBeeld && open) dicht(); }, { threshold: .05 }).observe(doek);
+    new IntersectionObserver(function(items){ inBeeld = items[0].isIntersecting; doek.classList.toggle('slaapt', !inBeeld); if (!inBeeld && open) dicht(); if (inBeeld) { kijkGolf(); kijkOpen(); } }, { threshold: .35 }).observe(doek);
   }
   // Wie nog nooit aan het koord heeft getrokken, ziet het flosje af en toe zwaaien.
   if (!rustig) setInterval(function(){
@@ -297,19 +317,42 @@
     koord.classList.add('zwaai'); setTimeout(function(){ koord.classList.remove('zwaai'); }, 1900);
   }, 7000);
 
+  /* --- de bekendmaking: de gordijnen gaan helemaal open --- */
+  var isOpen = false;
+  var gaOpen = function(){
+    if (isOpen || !ONTHULLING) return;
+    isOpen = true; if (open) dicht(); y0 = null;
+    var ster = document.getElementById('doekSter'), naam = document.createElement('span'), hand = document.createElement('span'), vet = document.createElement('b');
+    if (ONTHULLING.foto) { var foto = document.createElement('img'); foto.src = ONTHULLING.foto; foto.alt = ONTHULLING.naam; ster.appendChild(foto); }
+    else ster.insertAdjacentHTML('beforeend', T('<rect x="14" y="8" width="92" height="104" rx="10" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/><text x="60" y="58" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="10" fill="#FAF6EE">Hier komt</text><text x="60" y="72" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="10" fill="#FAF6EE">de foto</text>'));
+    naam.className = 'doek-naam'; hand.className = 'hand'; hand.textContent = 'Jullie gastheer'; vet.textContent = ONTHULLING.naam;
+    naam.appendChild(hand); naam.appendChild(vet); ster.appendChild(naam);
+    if (proef) { var p = document.createElement('span'); p.className = 'doek-proef'; p.textContent = 'Generale repetitie'; doek.appendChild(p); }
+    kijk.hidden = koord.hidden = geluidKnop.hidden = true; if (score) score.hidden = true;
+    doek.classList.remove('trekt', 'veert', 'schud', 'golf'); doek.classList.add('open'); zet('--trek', '0px'); zet('--rek', 1);
+    fanfare(); setTimeout(function(){ confetti(90); }, 500);
+  };
+  // pas open als je ernaar kijkt, zodat niemand het mist
+  var kijkOpen = function(){ if (ONTHULLING && !isOpen && Date.now() >= OPEN && inBeeld) gaOpen(); };
+  if (ONTHULLING && OPEN > Date.now() && OPEN - Date.now() < 2e9) setTimeout(kijkOpen, OPEN - Date.now() + 30);
+
   /* --- de klok op het bordje, en elke dag om 11.11 uur een golf --- */
-  var OPEN = new Date('2026-12-15T11:11:00+01:00').getTime(), golfDag = '';
+  var golfDag = '';
   var stuk = function(n, een, meer){ return n + ' ' + (n === 1 ? een : meer); };
   var golf = function(){
-    if (rustig || open || y0 !== null || !inBeeld) return;
+    if (rustig || open || isOpen || y0 !== null || !inBeeld) return false;
     doek.classList.add('golf'); confetti(34);
     setTimeout(function(){ doek.classList.remove('golf'); }, 2700);
+    return true;
+  };
+  var kijkGolf = function(){
+    var d = new Date(), dag = d.toDateString();
+    if (d.getHours() === 11 && d.getMinutes() === 11 && golfDag !== dag && golf()) golfDag = dag;
   };
   var tik = function(){
-    var d = new Date(), dag = d.toDateString();
-    if (d.getHours() === 11 && d.getMinutes() === 11 && golfDag !== dag) { golfDag = dag; golf(); }
+    kijkGolf(); kijkOpen();
     if (tel) {
-      var rest = OPEN - d.getTime();
+      var rest = OPEN - Date.now();
       if (rest <= 0) tel.textContent = 'Het is zover. De gordijnen gaan zo open.';
       else {
         var min = Math.floor(rest / 60000), dagen = Math.floor(min / 1440), uren = Math.floor(min % 1440 / 60), m = min % 60;
@@ -318,5 +361,6 @@
     }
     setTimeout(tik, 60000 - (Date.now() % 60000) + 50);
   };
+  kijk.hidden = koord.hidden = geluidKnop.hidden = false;
   tik(); toonStand();
 })();
