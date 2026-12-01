@@ -41,11 +41,9 @@
     <nav aria-label="Hoofdmenu">
       <div class="menu" id="menu">
         <a href="/#wat">Wat is het</a>
-        <a href="/#elfde">Het doel</a>
         <a href="/#avond">De avond</a>
-        <a href="/#tafels">Tafels</a>
+        <a href="/#tafels">Tafels en prijzen</a>
         <a href="/#faq">Vragen</a>
-        <a href="/#contact">Contact</a>
       </div>
       <a class="btn bestel" href="/#bestellen">Bestel je tafel</a>
       <button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
@@ -77,11 +75,14 @@
     <div>
       <div class="kicker">Wat is het</div>
       <h2>De carnavalsavond voor ondernemers van Lampegat</h2>
-      <p class="feiten">Donderdag 4 februari 2027, 16.00 tot 21.00 uur, Bavaria Bierhal, Stadhuisplein.</p>
-      <p>De donderdag voor carnaval is dit jaar van het bedrijfsleven. We zetten de Bavaria Bierhal open voor ondernemers, hun relaties en hun team.</p>
-      <p>Je komt met je gezelschap aan een eigen tafel voor tien. Eten en drinken zijn geregeld. Wie de avond aan elkaar praat en zingt, staat nog achter het gordijn. <a href="#gordijn">Gluur alvast mee</a>.</p>
-      <p>En ondertussen doe je iets goeds. Van elke tafel gaat €&nbsp;111,- naar {{DOEL}}.</p>
-      <p>Bestel je tafel<span class="voorstart"> vanaf dinsdag 1 december 2026, 11.11 uur,</span> en <a href="/agenda/veurpruuve.ics">zet donderdag 4 februari 2027 alvast in je agenda</a>.</p>
+      <p class="intro">De donderdag voor carnaval is van het bedrijfsleven. Neem je relaties en je team mee naar de Bavaria Bierhal en vier als eerste carnaval.</p>
+      <ul class="kort">
+        <li><b>Een eigen tafel voor tien</b><span>Een statafel met je bedrijfsnaam erop</span></li>
+        <li><b>Eten en drinken geregeld</b><span>Eten erbij, en de drankjes tot 21.00 uur</span></li>
+        <li><b>Een avond vol muziek</b><span>De gastheer staat nog achter het gordijn. <a href="#gordijn">Gluur alvast mee</a></span></li>
+        <li><b>€&nbsp;111,- naar {{DOEL}}</b><span>Per tafel, het zit in de prijs</span></li>
+      </ul>
+      <p class="agenda"><a href="/agenda/veurpruuve.ics">Zet donderdag 4 februari 2027 in je agenda</a><span class="voorstart"> en bestel je tafel vanaf dinsdag 1 december 2026, 11.11 uur</span></p>
       <p class="regel"><b>Een dag voordat <span class="nw">3 Uurkes Vurraf</span> begint, gaan wij al veurpruuve.</b></p>
     </div>
     <div class="photos">
@@ -110,7 +111,6 @@
     <div class="elfde-uitleg">
       <div class="verhaal">
         <p class="bedrag">Van elke tafel gaat <b>€&nbsp;111,-</b> naar {{DOEL}}, een initiatief van Stichting Federatie Eindhovens Carnaval. Daarmee geeft de federatie ongeveer <b>elf mensen</b> per verkochte tafel een mooie carnaval.</p>
-        <p>{{DOEL}} doet twee dingen. Meer mensen laten meedoen, van de optocht tot het feest zelf, ook als je weinig te besteden hebt. En carnaval brengen naar wie niet naar Lampegat kan komen: optredens, middagen vol muziek en bezoek van de Stadsprins. Kun jij niet naar carnaval, dan komt carnaval naar jou.</p>
         <!-- Het logo is op 25 november 2026 aangeleverd door de federatie, met toestemming om het op de site te zetten. -->
         <p class="fec"><picture><source srcset="/img/fec-logo.webp" type="image/webp"><img src="/img/fec-logo.png" width="640" height="419" alt="Logo van Stichting Federatie Eindhovens Carnaval" loading="lazy"></picture></p>
       </div>
@@ -225,8 +225,60 @@
 
 <section class="band zacht tafels" id="tafels">
   <div class="wrap">
-    <div class="kicker">Tafels</div>
-    <h2>Wat je koopt en wat het kost</h2>
+    <div class="kicker">Tafels en prijzen</div>
+    <h2>Kies je tafel</h2>
+    <div class="cards">
+      <div class="card blauw">
+        <h3>Eigen tafel</h3>
+        <div class="prijs">€&nbsp;1.500,-</div>
+        <div class="per">per tafel voor tien personen, inclusief btw</div>
+        <ul>
+          <li>€&nbsp;150,- per persoon</li>
+          <li>Eigen statafel met je bedrijfsnaam erop</li>
+          <li>Eten en drinken inbegrepen*</li>
+          <li>Een avond vol muziek</li>
+          <li>€&nbsp;111,- naar {{DOEL}}</li>
+        </ul>
+        <a class="btn bestel" href="#bestellen">Bestel een tafel</a>
+      </div>
+      <!-- ALS:LOSSE_TICKETS -->
+      <div class="card">
+        <h3>Losse tickets</h3>
+        <div class="prijs">€&nbsp;170,-</div>
+        <div class="per">per persoon, inclusief btw</div>
+        <ul>
+          <li>Vanaf vier tickets per bestelling</li>
+          <li>Je staat aan een gedeelde tafel</li>
+          <li>Alles inbegrepen, net als bij een eigen tafel</li>
+        </ul>
+        <a class="btn bestel" href="#bestellen">Bestel tickets</a>
+      </div>
+      <!-- EINDE:LOSSE_TICKETS -->
+      <div class="card">
+        <h3>Tafel op de eerste rij</h3>
+        <div class="prijs">€&nbsp;2.000,-</div>
+        <div class="per">per tafel voor tien personen, inclusief btw</div>
+        <ul>
+          <li>€&nbsp;200,- per persoon</li>
+          <li>Zittafel vlak voor het podium</li>
+          <li>Eten en drinken inbegrepen*</li>
+          <li>Zestien tafels, op is op</li>
+          <li>€&nbsp;111,- naar {{DOEL}}</li>
+        </ul>
+        <a class="btn bestel" href="#bestellen">Bestel een tafel vooraan</a>
+      </div>
+    </div>
+    <p class="ster">* Drinken is inbegrepen tot 21.00 uur. Na 21.00 uur zijn de drankjes voor eigen rekening.</p>
+    <div class="regels-kort" id="spelregels">
+      <h3>De spelregels in het kort</h3>
+      <ul>
+        <li><b>Besloten tot 21.00 uur.</b> Alleen voor bedrijven en hun gasten. Daarna is de Bierhal open voor iedereen.</li>
+        <li><b>Een tafel is altijd voor tien.</b> Met minder dan tien deel je een tafel met een ander bedrijf, of neem je klanten en relaties mee. Met meer dan tien neem je een tweede tafel.</li>
+        <li><b>Kan iemand niet?</b> Geef het ticket door aan een collega of relatie.</li>
+        <li><b>Vanaf 18 jaar.</b> Legitimatie kan gevraagd worden.</li>
+      </ul>
+      <p><a href="/spelregels">Alle spelregels, voorwaarden en privacy</a></p>
+    </div>
     <!-- ZO STAAT JOUW TAFEL ERBIJ. Wie zijn bedrijfsnaam typt, ziet hem meteen op het bordje van een statafel staan,
          en kan het plaatje bewaren of doorsturen naar een collega. De naam blijft op het eigen apparaat; het script staat in /tafel.js. -->
     <div class="jouwtafel" id="jouwtafel">
@@ -280,49 +332,7 @@
         <p class="kl">De naam die je typt, blijft op je eigen telefoon of computer. We slaan hem nergens op.</p>
       </div>
     </div>
-    <div class="cards">
-      <div class="card blauw">
-        <h3>Eigen tafel</h3>
-        <div class="prijs">€&nbsp;1.500,-</div>
-        <div class="per">per tafel voor tien personen, inclusief btw</div>
-        <ul>
-          <li>€&nbsp;150,- per persoon</li>
-          <li>Eigen statafel met je bedrijfsnaam erop</li>
-          <li>Eten en drinken inbegrepen*</li>
-          <li>Een avond vol muziek</li>
-          <li>€&nbsp;111,- naar {{DOEL}}</li>
-        </ul>
-        <a class="btn bestel" href="#bestellen">Bestel een tafel</a>
-      </div>
-      <!-- ALS:LOSSE_TICKETS -->
-      <div class="card">
-        <h3>Losse tickets</h3>
-        <div class="prijs">€&nbsp;170,-</div>
-        <div class="per">per persoon, inclusief btw</div>
-        <ul>
-          <li>Vanaf vier tickets per bestelling</li>
-          <li>Je staat aan een gedeelde tafel</li>
-          <li>Alles inbegrepen, net als bij een eigen tafel</li>
-        </ul>
-        <a class="btn bestel" href="#bestellen">Bestel tickets</a>
-      </div>
-      <!-- EINDE:LOSSE_TICKETS -->
-      <div class="card">
-        <h3>Tafel op de eerste rij</h3>
-        <div class="prijs">€&nbsp;2.000,-</div>
-        <div class="per">per tafel voor tien personen, inclusief btw</div>
-        <ul>
-          <li>€&nbsp;200,- per persoon</li>
-          <li>Zittafel vlak voor het podium</li>
-          <li>Eten en drinken inbegrepen*</li>
-          <li>Zestien tafels, op is op</li>
-          <li>€&nbsp;111,- naar {{DOEL}}</li>
-        </ul>
-        <a class="btn bestel" href="#bestellen">Bestel een tafel vooraan</a>
-      </div>
-    </div>
-    <p class="ster">* Drinken is inbegrepen tot 21.00 uur. Na 21.00 uur zijn de drankjes voor eigen rekening.</p>
-    <p class="note">In de ticketshop komen er servicekosten van Weeztix bij: €&nbsp;1,- per ticket, dus €&nbsp;10,- per tafel. Kan iemand niet? Geef het ticket door aan een collega of relatie.<span class="voorstart"> De verkoop start op dinsdag 1 december 2026 om 11.11 uur.</span></p>
+
   </div>
 </section>
 
@@ -331,10 +341,10 @@
     <div class="tekst">
       <div class="kicker">Bestellen</div>
       <h2>Zet je tafel neer voordat een ander het doet</h2>
-      <p style="margin-top:22px">Bestel een eigen tafel of een tafel op de eerste rij. Je betaalt online en ontvangt meteen per mail je tickets en een bon voor je boekhouding.</p>
-      <p>Alle prijzen zijn inclusief btw. In de ticketshop komen er servicekosten van Weeztix bij: €&nbsp;1,- per ticket.</p>
+      <p style="margin-top:22px">Kies je tafel, betaal online en je krijgt meteen je tickets en een bon voor je boekhouding.</p>
+      <p class="kl">Prijzen inclusief btw. Weeztix rekent €&nbsp;1,- servicekosten per ticket.</p>
       <p class="kl" id="shopLink" hidden>Zie je de shop niet? <a href="https://weeztix.shop/5svtfens" target="_blank" rel="noopener">Open de ticketshop in een nieuw venster</a>.</p>
-      <p class="kl"><b>Kan je bedrijf niet online afrekenen?</b> Laat het weten via het <a href="#contact">contactformulier</a>, dan sturen we een factuur. Daar kun je ook terecht met een vraag.</p>
+      <p class="kl"><b>Kan je bedrijf niet online afrekenen?</b> Laat het weten via het <a href="#contact">contactformulier</a>, dan sturen we een factuur.</p>
     </div>
     <div class="shop" id="shop">
       <div class="nognet" id="shopWacht">
@@ -375,40 +385,25 @@
   <div class="wrap">
     <div class="kicker">Veelgestelde vragen</div>
     <h2>Wat bedrijven ons vragen</h2>
-    <div class="list">
+    <div class="list" id="faqLijst">
       <details><summary>Voor wie is dit?</summary><p>Voor bedrijven die hun klanten, relaties of eigen team een avond carnaval op niveau willen bieden. Ondernemers, directies, salesteams, kantoren, familiebedrijven.</p></details>
       <details><summary>Wat kost het per persoon?</summary><p>Aan een eigen tafel € 150,- per persoon: een tafel voor tien kost € 1.500,-. Een tafel voor tien op de eerste rij kost € 2.000,-, dat is € 200,- per persoon. Alle prijzen zijn inclusief btw. In de ticketshop komen er servicekosten van Weeztix bij: € 1,- per ticket, dus € 10,- per tafel.</p></details>
       <details><summary>Wat doet mijn tafel voor het goede doel?</summary><p>Van elke tafel gaat € 111,- naar {{DOEL}}, van de Federatie Eindhovens Carnaval. Daarmee geeft de federatie ongeveer elf mensen per verkochte tafel een mooie carnaval. Het zit in de prijs, je betaalt niets extra. De rest van het tafelgeld betaalt de avond. De opbrengst van de veiling komt er bovenop.</p></details>
-      <details><summary>Wat is {{DOEL}}?</summary><p>Het goede doel van Veurpruuve, van de Federatie Eindhovens Carnaval. Carnaval is van iedereen, maar wie een beperking heeft, niet meer naar buiten kan, in het ziekenhuis ligt of rondkomt met te weinig geld, staat vaak aan de kant. {{DOEL}} doet twee dingen: meer mensen laten meedoen, van de optocht tot het feest zelf, en carnaval brengen naar wie niet naar Lampegat kan komen, met optredens, middagen vol muziek en bezoek van de Stadsprins.</p></details>
+      <details><summary>Wat is {{DOEL}}?</summary><p>Het goede doel van Veurpruuve, van de Federatie Eindhovens Carnaval. Carnaval is van iedereen, maar wie een beperking heeft, niet meer naar buiten kan, in het ziekenhuis ligt of rondkomt met te weinig geld, staat vaak aan de kant. {{DOEL}} doet twee dingen: meer mensen laten meedoen, van de optocht tot het feest zelf, en carnaval brengen naar wie niet naar Lampegat kan komen, met optredens, middagen vol muziek en bezoek van de Stadsprins. Kun jij niet naar carnaval, dan komt carnaval naar jou.</p></details>
       <details><summary>Wat zit erin?</summary><p>Drinken tot 21.00 uur, eten, het programma, de garderobe en de toiletten. Na 21.00 uur zijn de drankjes voor eigen rekening. Dat geldt voor een eigen tafel en voor een tafel op de eerste rij. Bij een eigen tafel staat je bedrijfsnaam op de tafel.</p></details>
       <details><summary>We zijn met minder of meer dan tien. Wat dan?</summary><p>Een tafel is altijd voor tien. Met minder dan tien deel je een tafel met een ander bedrijf, of neem je klanten en relaties mee. Met meer dan tien neem je een tweede tafel.</p></details>
-      <details><summary>Wie staat er op het podium?</summary><p>De gastheer maken we op dinsdag 15 december 2026 om 11.11 uur bekend. Wie er verder op het podium staan, volgt daarna.</p></details>
-      <details><summary>Tot hoe laat duurt het?</summary><p>De inloop is vanaf 16.00 uur, het programma begint om 17.00 uur en om 21.00 uur is Veurpruuve afgelopen. Daarna zijn er de letste 3 uurkes: de Bierhal is dan open voor iedereen en je betaalt je drankjes zelf. Om 00.00 uur sluit de Bierhal.</p></details>
-      <details><summary>Hoe werkt het rondje van de zaak?</summary><p>Op de avond zelf veilt de federatie een aantal kavels, onder meer een optreden van de Stadshofkapel en een schilderij op maat van Peer Retera. Meebieden mag, het moet niet. De opbrengst gaat naar {{DOEL}}.</p></details>
-      <details><summary>Kan ik annuleren, en krijg ik een factuur?</summary><p>Annuleren kan niet. Je tickets doorgeven aan een collega, een relatie of een ander bedrijf mag wel. Na je bestelling krijg je per mail je tickets en een bon met alle gegevens die je nodig hebt voor je boekhouding. Kan je bedrijf niet online afrekenen? Laat het weten via het <a href="#contact">contactformulier</a>, dan sturen we een factuur.</p></details>
-      <details><summary>Wat als het niet doorgaat?</summary><p>Gaat de avond niet door, dan krijgt iedereen zijn geld terug.</p></details>
-      <details><summary>Is er parkeergelegenheid?</summary><p>Het Stadhuisplein ligt midden in de stad. Parkeergarages Stadhuisplein en Heuvel liggen op loopafstand, het station op tien minuten. We raden aan om niet met de auto te komen, want er is drank inbegrepen.</p></details>
-      <details><summary>Is er vegetarisch eten en alcoholvrij drinken?</summary><p>Ja. Er is een vegetarische keuze, en alcoholvrij bier en frisdrank staan net zo goed op de kaart. Andere wensen? Geef ze door via het <a href="#contact">contactformulier</a>.</p></details>
-      <details><summary>Is de tent rolstoeltoegankelijk?</summary><p>Ja. Meld het via het <a href="#contact">contactformulier</a>, dan zorgen we voor een tafel die goed bereikbaar is.</p></details>
-      <details><summary>Is dit hetzelfde als Roet Korte Put?</summary><p>Het idee is hetzelfde. Den Bosch heeft vanaf 2027 de vrijdag, Eindhoven de donderdag.</p></details>
-      <details><summary>Wie organiseert dit?</summary><p>Veurpruuve is een initiatief van Bravo B.V.</p></details>
+      <details class="meer"><summary>Wie staat er op het podium?</summary><p>De gastheer maken we op dinsdag 15 december 2026 om 11.11 uur bekend. Wie er verder op het podium staan, volgt daarna.</p></details>
+      <details class="meer"><summary>Tot hoe laat duurt het?</summary><p>De inloop is vanaf 16.00 uur, het programma begint om 17.00 uur en om 21.00 uur is Veurpruuve afgelopen. Daarna zijn er de letste 3 uurkes: de Bierhal is dan open voor iedereen en je betaalt je drankjes zelf. Om 00.00 uur sluit de Bierhal.</p></details>
+      <details class="meer"><summary>Hoe werkt het rondje van de zaak?</summary><p>Op de avond zelf veilt de federatie een aantal kavels, onder meer een optreden van de Stadshofkapel en een schilderij op maat van Peer Retera. Meebieden mag, het moet niet. De opbrengst gaat naar {{DOEL}}.</p></details>
+      <details class="meer"><summary>Kan ik annuleren, en krijg ik een factuur?</summary><p>Annuleren kan niet. Je tickets doorgeven aan een collega, een relatie of een ander bedrijf mag wel. Na je bestelling krijg je per mail je tickets en een bon met alle gegevens die je nodig hebt voor je boekhouding. Kan je bedrijf niet online afrekenen? Laat het weten via het <a href="#contact">contactformulier</a>, dan sturen we een factuur.</p></details>
+      <details class="meer"><summary>Wat als het niet doorgaat?</summary><p>Gaat de avond niet door, dan krijgt iedereen zijn geld terug.</p></details>
+      <details class="meer"><summary>Is er parkeergelegenheid?</summary><p>Het Stadhuisplein ligt midden in de stad. Parkeergarages Stadhuisplein en Heuvel liggen op loopafstand, het station op tien minuten. We raden aan om niet met de auto te komen, want er is drank inbegrepen.</p></details>
+      <details class="meer"><summary>Is er vegetarisch eten en alcoholvrij drinken?</summary><p>Ja. Er is een vegetarische keuze, en alcoholvrij bier en frisdrank staan net zo goed op de kaart. Andere wensen? Geef ze door via het <a href="#contact">contactformulier</a>.</p></details>
+      <details class="meer"><summary>Is de tent rolstoeltoegankelijk?</summary><p>Ja. Meld het via het <a href="#contact">contactformulier</a>, dan zorgen we voor een tafel die goed bereikbaar is.</p></details>
+      <details class="meer"><summary>Is dit hetzelfde als Roet Korte Put?</summary><p>Het idee is hetzelfde. Den Bosch heeft vanaf 2027 de vrijdag, Eindhoven de donderdag.</p></details>
+      <details class="meer"><summary>Wie organiseert dit?</summary><p>Veurpruuve is een initiatief van Bravo B.V.</p></details>
     </div>
-  </div>
-</section>
-
-<section class="band regels" id="spelregels">
-  <div class="wrap">
-    <div class="kicker">Zo werkt het</div>
-    <h2>De spelregels</h2>
-    <ol>
-      <li><span class="n">1</span><div><b>Besloten tot 21.00 uur.</b> Veurpruuve is alleen voor bedrijven en hun gasten. Om 21.00 uur is Veurpruuve afgelopen. Wie door wil, blijft voor de letste 3 uurkes.</div></li>
-      <li><span class="n">2</span><div><b>Een tafel is altijd voor tien.</b> Met minder dan tien deel je een tafel met een ander bedrijf, of neem je klanten en relaties mee. Met meer dan tien neem je een tweede tafel.</div></li>
-      <li><span class="n">3</span><div><b>Alles inbegrepen.</b> Drinken tot 21.00 uur, eten, het programma, de garderobe en de toiletten. Na 21.00 uur zijn de drankjes voor eigen rekening. Alle prijzen zijn inclusief btw.</div></li>
-      <li><span class="n">4</span><div><b>De elfde.</b> Van elke tafel gaat €&nbsp;111,- naar {{DOEL}}.</div></li>
-      <li><span class="n">5</span><div><b>Vanaf 18 jaar.</b> Legitimatie kan gevraagd worden.</div></li>
-      <li><span class="n">6</span><div><b>Doar zedde U tege.</b> Neem visitekaartjes mee en een goed humeur.</div></li>
-    </ol>
-    <p style="margin-top:32px"><a href="/spelregels">Alle spelregels, voorwaarden en privacy</a></p>
+    <button class="btn lijn licht meervragen" type="button" id="meerVragen" hidden aria-expanded="false" aria-controls="faqLijst">Meer vragen</button>
   </div>
 </section>
 
@@ -416,8 +411,8 @@
   <div class="wrap grid">
     <div class="tekst">
       <div class="kicker">Contact</div>
-      <h2>Een vraag of eerst overleggen</h2>
-      <p style="margin-top:22px">Laat je gegevens achter, dan nemen we binnen twee werkdagen contact met je op.</p>
+      <h2>Een vraag?</h2>
+      <p style="margin-top:22px">Stel hem hier, dan hoor je binnen twee werkdagen van ons. Ook als je liever op factuur bestelt.</p>
       <p class="kl">Mailen kan ook: <a href="mailto:info@veurpruuve.nl">info@veurpruuve.nl</a></p>
     </div>
     <form class="formulier" name="contact" method="POST" data-netlify="true" netlify-honeypot="bedrijfswebsite" action="/bedankt">
@@ -426,7 +421,6 @@
       <p class="hp"><label>Laat dit veld leeg <input name="bedrijfswebsite" tabindex="-1" autocomplete="off"></label></p>
       <div class="row">
         <div class="f"><label for="bedrijf">Bedrijf</label><input id="bedrijf" name="bedrijf" required autocomplete="organization"></div>
-        <div class="f"><label for="functie">Functie (niet verplicht)</label><input id="functie" name="functie" autocomplete="organization-title"></div>
       </div>
       <div class="f"><label for="naam">Contactpersoon</label><input id="naam" name="naam" required autocomplete="name"></div>
       <div class="row">

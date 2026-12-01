@@ -149,7 +149,8 @@ test('alle links en plaatjes op de pagina\'s bestaan', async () => {
 test('de weg naar de ticketshop is kort, en op factuur bestellen kan', () => {
   // De volgorde op de homepage: de elfde, de avond, de tafels en dan meteen bestellen. Vragen en spelregels komen daarna.
   const plek = (id) => home.indexOf(`id="${id}"`);
-  const volgorde = ['wat', 'elfde', 'avond', 'tafels', 'bestellen', 'faq', 'spelregels', 'contact'];
+  // Sinds 1 december 2026 staan de spelregels in het kort bij de prijzen, vlak voor het bestellen.
+  const volgorde = ['wat', 'elfde', 'avond', 'tafels', 'spelregels', 'bestellen', 'faq', 'contact'];
   for (let i = 1; i < volgorde.length; i++) assert.ok(plek(volgorde[i - 1]) > 0 && plek(volgorde[i - 1]) < plek(volgorde[i]), `${volgorde[i - 1]} staat voor ${volgorde[i]}`);
   // Het losse blok over het goede doel is opgegaan in de elfde. Het adres /#doel blijft werken.
   assert.ok(!home.includes('class="band blauw doelen"'), 'het losse blok over het doel is weg');
@@ -234,7 +235,7 @@ test('de gastheer staat nog nergens bij naam', () => {
 test('zo staat jouw tafel erbij, en de strook met bedrijven', async () => {
   const { alsTekst } = await import('../bouw.mjs');
   assert.match(home, /id="jouwtafel"/, 'het blok met je eigen tafel staat bij Tafels');
-  assert.ok(home.indexOf('id="jouwtafel"') > home.indexOf('id="tafels"') && home.indexOf('id="jouwtafel"') < home.indexOf('class="cards"'), 'het staat boven de prijskaarten');
+  assert.ok(home.indexOf('id="jouwtafel"') > home.indexOf('class="cards"') && home.indexOf('id="jouwtafel"') < home.indexOf('id="bestellen"'), 'het staat onder de prijskaarten, voor het bestellen');
   assert.match(home, /<input id="jtNaam"/, 'je kunt je bedrijfsnaam typen');
   assert.match(home, /<script src="\/tafel.js"><\/script>/, 'het script wordt geladen');
   assert.ok(plat(home).includes('Een impressie. De echte tafel en het bordje kunnen er anders uitzien.'), 'er staat bij dat het een impressie is');

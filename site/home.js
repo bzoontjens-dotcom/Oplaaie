@@ -38,6 +38,19 @@
   }
 
   if (gestart) openShop();
+
+  /* ---------- vragen: de eerste zes staan er, de rest achter "Meer vragen" ---------- */
+  var lijst = document.getElementById('faqLijst'), meer = document.getElementById('meerVragen');
+  if (lijst && meer && lijst.querySelector('details.meer')) {
+    lijst.classList.add('ingeklapt'); meer.hidden = false;
+    meer.addEventListener('click', function(){
+      var dicht = lijst.classList.toggle('ingeklapt');
+      meer.setAttribute('aria-expanded', dicht ? 'false' : 'true');
+      meer.textContent = dicht ? 'Meer vragen' : 'Minder vragen';
+    });
+    // wie via een link naar een verborgen vraag komt, ziet ze allemaal
+    if (location.hash && lijst.querySelector('details.meer ' + location.hash.replace(/[^#\w-]/g, ''))) meer.click();
+  }
   else {
     /* ---------- de melding zolang de verkoop nog niet gestart is ---------- */
     var tz = 'Europe/Amsterdam';
