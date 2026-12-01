@@ -173,7 +173,7 @@
 .wat .kort span{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--muted)}
 .wat .agenda{margin-top:18px;font-size:15px}
 @media (max-width:860px){.wat .photos{grid-template-columns:repeat(3,1fr);gap:8px}.wat .photos img,.wat .photos img:first-child{grid-column:auto;aspect-ratio:1/1;border-radius:10px}}
-@media (max-width:420px){.wat .kort{grid-template-columns:1fr}}
+@media (max-width:420px){.wat .kort{gap:8px}.wat .kort li{padding:11px 12px}.wat .kort b{font-size:14.5px}.wat .kort span{font-size:12.5px}}
 .regels-kort{margin-top:40px;padding:24px;border-radius:18px;background:var(--wit);border:1.5px solid var(--lijn)}
 .regels-kort h3{margin:0 0 12px;font-family:var(--kop);font-weight:400;font-size:22px;color:var(--blauw)}
 .regels-kort ul{margin:0;padding-left:18px}
@@ -188,3 +188,12 @@
 /* ronde 2: contact klapt op de telefoon open met een knop */
 .contact .stelvraag{margin-top:18px}
 @media (max-width:860px){.contact.dicht .formulier{display:none}}
+
+/* ronde 3: compactere prijskaarten op de telefoon */
+@media (max-width:600px){.tafels .card{padding:22px 20px}.card .prijs{font-size:40px;margin:8px 0 4px}.card .per{margin-bottom:10px}.card ul{margin-bottom:16px;font-size:15px}.card ul li{margin-bottom:3px}}
+.nw{white-space:nowrap}
+.tafels .onderkop{margin:12px 0 0;font-size:18px;color:var(--muted)}
+.bestellen .noten{grid-column:1}
+.bestellen .noten .kl{margin:0 0 8px}
+@media (max-width:860px){.bestellen .noten{margin-top:4px}}
+@media (min-width:861px){.bestellen .grid{row-gap:14px}.bestellen .shop{grid-column:2;grid-row:1 / span 2}}

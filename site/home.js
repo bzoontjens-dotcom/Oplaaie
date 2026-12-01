@@ -58,7 +58,7 @@
     meer.addEventListener('click', function(){
       var dicht = lijst.classList.toggle('ingeklapt');
       meer.setAttribute('aria-expanded', dicht ? 'false' : 'true');
-      meer.textContent = dicht ? 'Meer vragen' : 'Minder vragen';
+      meer.textContent = dicht ? 'Meer vragen (' + lijst.querySelectorAll('details.meer').length + ')' : 'Minder vragen';
     });
     // wie via een link naar een verborgen vraag komt, ziet ze allemaal
     if (location.hash && lijst.querySelector('details.meer ' + location.hash.replace(/[^#\w-]/g, ''))) meer.click();
