@@ -173,17 +173,24 @@
       <div class="kicker">De avond</div>
       <h2>Van inloop tot de letste 3 uurkes</h2>
       <p class="gastheer"><span class="hand">Jullie gastheer</span>De gordijnen blijven nog even dicht. Op dinsdag 15 december 2026 om 11.11 uur gaan ze open en zie je wie de avond aan elkaar praat en zingt. Wie er verder op het podium staan, maken we later bekend.</p>
-      <!-- DE RODE GORDIJNEN. Dicht tot de gastheer bekend is. Wie erop tikt, mag even gluren en ziet een vraagteken.
-           De klok op het bordje telt af naar dinsdag 15 december 2026, 11.11 uur (zie blok.js).
-           Bij de bekendmaking: zet de foto in de plaats van het vraagteken en geef de knop de klasse "open". -->
-      <button type="button" class="doek" id="doek" aria-label="Gluur achter de gordijnen. De gastheer maken we op dinsdag 15 december 2026 om 11.11 uur bekend.">
-        <span class="doek-podium" aria-hidden="true"><span class="doek-licht"></span><span class="doek-vraag">?</span></span>
+      <!-- DE RODE GORDIJNEN. Dicht tot de gastheer bekend is, op dinsdag 15 december 2026 om 11.11 uur (de klok staat in blok.js).
+           Het is een spelletje: wie op het gordijn tikt, mag gluren en zoekt met een zaklamp wat er op het podium staat.
+           Er zijn elf verrassingen (ze staan in blok.js). Aan het koord kun je trekken, maar verder dan een kier gaat het niet.
+           Bij de bekendmaking: zet de foto op het podium en geef het blok de klasse "open". -->
+      <div class="doek" id="doek">
+        <span class="doek-podium" aria-hidden="true"><span class="doek-vondst" id="doekVondst"></span></span>
+        <span class="doek-donker" aria-hidden="true"></span>
+        <span class="doek-zin" id="doekZin" aria-live="polite"></span>
         <span class="doek-gordijn links" aria-hidden="true"></span>
         <span class="doek-gordijn rechts" aria-hidden="true"></span>
         <span class="doek-kap" aria-hidden="true"></span>
-        <span class="doek-bord" aria-hidden="true"><span class="hand">Wie o wie?</span><span class="doek-wanneer">Dinsdag 15 december 2026<br>om 11.11 uur gaan ze open</span><span class="doek-tel" id="doekTel"></span></span>
+        <span class="doek-bord" aria-hidden="true"><span class="hand" id="doekKop">Wie o wie?</span><span class="doek-wanneer">Dinsdag 15 december 2026<br>om 11.11 uur gaan ze open</span><span class="doek-tel" id="doekTel"></span></span>
         <span class="doek-tip" aria-hidden="true">Tik om te gluren</span>
-      </button>
+        <button type="button" class="doek-kijk" id="doekKijk" aria-label="Gluur achter de gordijnen en zoek met het licht wat er op het podium staat. De gastheer maken we op dinsdag 15 december 2026 om 11.11 uur bekend."></button>
+        <button type="button" class="doek-koord" id="doekKoord" aria-label="Trek aan het koord"><span class="doek-kwast" aria-hidden="true"></span></button>
+        <span class="doek-confetti" id="doekConfetti" aria-hidden="true"></span>
+      </div>
+      <p class="doek-score" id="doekScore" hidden><span id="doekStand"></span><span class="doek-stippen" id="doekStippen" aria-hidden="true"></span><button type="button" class="doek-geluid" id="doekGeluid">Geluid uit</button></p>
       <!-- RUIMTE VOOR DE FOTO EN DE QUOTE VAN DE GASTHEER. Zodra die er zijn, haal je de commentaartekens weg en vul je ze in:
       <figure><img src="/programma-2027/img/gastheer.webp" alt="De gastheer" width="840" height="1050" loading="lazy"></figure>
       <blockquote>Hier komt de quote.</blockquote>
