@@ -72,10 +72,17 @@
 @media (prefers-reduced-motion:reduce){.elfde-beeld .pul,.elfde-beeld .gloed,#schenk{animation:none!important}}
 @media (max-width:700px){
   /* op een telefoon staan de tien in twee rijen van vijf, de elfde eronder */
-  .elfde-beeld{grid-template-columns:1fr;justify-items:center;gap:26px}
+  .elfde-beeld{grid-template-columns:minmax(0,1fr) 64px;justify-items:stretch;align-items:end;gap:14px;margin-top:22px}
   .elfde-beeld .tafel{width:100%}
-  .elfde-beeld .pullen{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 8px;padding:0 4%}
-  .elfde-beeld .de-elfde{width:118px;margin-top:46px}
+  .elfde-beeld .pullen{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 6px;padding:0 2%}
+  .elfde-beeld .poten i{height:30px;width:10px}
+  .elfde-beeld .tel{font-size:20px;margin-top:8px}
+  .elfde-beeld .de-elfde{width:64px;margin-top:0;padding-bottom:46px}
+  .elfde-beeld .de-elfde .naam{font-size:26px}
+  .p27-elfde .aanloop{margin-top:36px;font-size:17px}
+  .elfde-uitleg .verhaal p{font-size:16.5px}
+  .elfde-uitleg .voorbeeld{padding:20px 20px 18px}
+  .elfde-onder{margin-top:22px}
   .elfde-actie{justify-content:center;text-align:center}
   .elfde-uitkomst{text-align:center}
   .elfde-uitkomst .knoppen{justify-content:center}

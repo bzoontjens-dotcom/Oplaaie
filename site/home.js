@@ -39,6 +39,18 @@
 
   if (gestart) openShop();
 
+  /* ---------- contact: op een telefoon eerst een knop, dan het formulier ---------- */
+  var stel = document.getElementById('stelVraag'), contactBand = document.getElementById('contact');
+  if (stel && contactBand && window.matchMedia && matchMedia('(max-width: 860px)').matches && !/#contact/.test(location.hash)) {
+    contactBand.classList.add('dicht'); stel.hidden = false;
+    stel.addEventListener('click', function(){
+      contactBand.classList.remove('dicht'); stel.hidden = true; stel.setAttribute('aria-expanded', 'true');
+      var eerste = document.getElementById('bedrijf'); if (eerste) eerste.focus();
+    });
+    // wie via een link naar het formulier komt (bijvoorbeeld om op factuur te bestellen), ziet het meteen
+    document.querySelectorAll('a[href$="#contact"]').forEach(function(a){ a.addEventListener('click', function(){ if (contactBand.classList.contains('dicht')) stel.click(); }); });
+  }
+
   /* ---------- vragen: de eerste zes staan er, de rest achter "Meer vragen" ---------- */
   var lijst = document.getElementById('faqLijst'), meer = document.getElementById('meerVragen');
   if (lijst && meer && lijst.querySelector('details.meer')) {

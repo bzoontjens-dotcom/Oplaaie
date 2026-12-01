@@ -184,3 +184,7 @@
 .faq .meervragen{margin-top:22px}
 .btn.lijn.licht{color:var(--ivoor);box-shadow:inset 0 0 0 2px var(--ivoor)}
 .btn.lijn.licht:hover{background:rgba(250,246,238,.1)}
+
+/* ronde 2: contact klapt op de telefoon open met een knop */
+.contact .stelvraag{margin-top:18px}
+@media (max-width:860px){.contact.dicht .formulier{display:none}}
