@@ -83,7 +83,9 @@ Bij Bestellen komt de strook "Deze bedrijven pruuven al veur" zodra er bedrijven
 
 ## De volgorde van de homepage
 
-Sinds 25 november 2026 is de volgorde: de opening, wat is het, de elfde, de avond, de tafels, bestellen, de veelgestelde vragen, de spelregels, contact en een slot met de elfde. De ticketshop staat dus direct onder de prijzen.
+Op de testversie van 1 december 2026 is de volgorde: de opening, wat is het (vier vakjes in het kort), de avond, de tafels met de spelregels in het kort en je eigen tafel, bestellen, de elfde, de veelgestelde vragen, contact en een slot. Zo staat een koper na een paar schermen bij de prijzen en de shop. Het verhaal van de elfde staat daarna; het bedrag van € 111,- staat al vroeg in het vakje bij Wat is het en op de prijskaarten. De lange spelregels staan op /spelregels.
+
+Daarvoor (sinds 25 november 2026) was de volgorde: de opening, wat is het, de elfde, de avond, de tafels, bestellen, de veelgestelde vragen, de spelregels, contact en een slot met de elfde.
 
 Het losse blok "Het goede doel" is opgegaan in de elfde. Wat er stond, staat nu op drie plekken: bij de uitkomst van de elfde (de € 111,- per tafel), bij de tijden van de avond (het rondje van de zaak) en onder de prijskaarten ("De rest van het tafelgeld betaalt de avond."). Het adres `/#doel` komt uit bij de elfde.
 

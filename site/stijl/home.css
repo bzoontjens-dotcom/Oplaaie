@@ -197,3 +197,6 @@
 .bestellen .noten .kl{margin:0 0 8px}
 @media (max-width:860px){.bestellen .noten{margin-top:4px}}
 @media (min-width:861px){.bestellen .grid{row-gap:14px}.bestellen .shop{grid-column:2;grid-row:1 / span 2}}
+/* ronde 4: label op de eerste rij, de prijs in het slot */
+.tafels .card .label{align-self:flex-start;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:var(--oranje);color:var(--diep);font-weight:800;font-size:13px}
+.slotband .slotprijs{margin:14px auto 0;font-size:18px;font-weight:600;color:var(--ivoor)}
