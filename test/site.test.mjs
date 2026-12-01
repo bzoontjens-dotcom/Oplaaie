@@ -218,4 +218,7 @@ test('de gastheer staat nog nergens bij naam', () => {
   // De tekst met de naam staat klaar in commit d0838ab: bij de bekendmaking zet je die terug en draai je deze test om.
   for (const [pad, inhoud] of bestanden) for (const patroon of [/\bHans\b/, /Borelli/i, /Jo[ëe]l/i]) assert.ok(!patroon.test(inhoud), `in ${pad} staat ${patroon}`);
   assert.ok(plat(home).includes('De gordijnen blijven nog even dicht.'), 'op de homepage staat dat de gastheer later bekend wordt');
+  assert.ok(plat(home).includes('Op dinsdag 15 december 2026 om 11.11 uur gaan ze open'), 'de datum van de bekendmaking staat erbij');
+  assert.match(home, /<button type="button" class="doek" id="doek"/, 'de rode gordijnen hangen er');
+  assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes("new Date('2026-12-15T11:11:00+01:00')"), 'de klok telt af naar de bekendmaking');
 });

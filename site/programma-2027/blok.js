@@ -75,3 +75,28 @@
     addEventListener('resize', schuif); schuif();
   }
 })();
+
+/* De rode gordijnen bij de gastheer: tikken laat ze even op een kier gaan, daarna vallen ze weer dicht. */
+(function(){
+  var doek = document.getElementById('doek');
+  if (!doek) return;
+  // De klok op het bordje telt af naar de bekendmaking van de gastheer.
+  var OPEN = new Date('2026-12-15T11:11:00+01:00').getTime();
+  var tel = document.getElementById('doekTel');
+  var stuk = function(n, een, meer){ return n + ' ' + (n === 1 ? een : meer); };
+  var tik = function(){
+    if (!tel) return;
+    var rest = OPEN - Date.now();
+    if (rest <= 0) { tel.textContent = 'Het is zover. De gordijnen gaan zo open.'; return; }
+    var min = Math.floor(rest / 60000), dagen = Math.floor(min / 1440), uren = Math.floor(min % 1440 / 60), m = min % 60;
+    tel.textContent = 'Nog ' + (dagen ? stuk(dagen, 'dag', 'dagen') + ', ' : '') + stuk(uren, 'uur', 'uur') + ' en ' + m + ' min';
+    setTimeout(tik, 60000 - (Date.now() % 60000) + 50);
+  };
+  tik();
+  var klok;
+  doek.addEventListener('click', function(){
+    doek.classList.add('kier');
+    clearTimeout(klok);
+    klok = setTimeout(function(){ doek.classList.remove('kier'); }, 2200);
+  });
+})();
