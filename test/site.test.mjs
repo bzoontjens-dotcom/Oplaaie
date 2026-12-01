@@ -38,7 +38,8 @@ test('de naam van het goede doel is overal ingevuld', () => {
 });
 
 test('de teksten van het vorige programma zijn weg', () => {
-  const oud = [/\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
+  // Hans staat er sinds 1 december 2026 weer, maar alleen als gastheer: Zanger Hans. Het oude programma met de laaiklep blijft weg.
+  const oud = [/(?<!Zanger )\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
     /26(\s|&nbsp;)november/i, /veiling van de eerste rij/i, /onder de hamer/i, /winstoogmerk/i, /1\.600,-/, /2\.400,-/, /eerste-rij/, /\/beheer/, /dertig adressen/i];
   for (const [pad, inhoud] of bestanden) for (const patroon of oud) assert.ok(!patroon.test(inhoud), `in ${pad} staat nog ${patroon}`);
 });
@@ -211,4 +212,13 @@ test('de formulieren lopen via Netlify Forms', () => {
   assert.match(home, /<form[^>]*name="contact"[^>]*data-netlify="true"/);
   assert.match(home, /<form[^>]*name="verkoopstart"[^>]*data-netlify="true"/);
   assert.ok(plat(home).includes('info@veurpruuve.nl'));
+});
+
+test('de gastheer heet overal Zanger Hans x Joël Borelli', () => {
+  // Het management van Joël Borelli vroeg op 30 november 2026 om hem als Zanger Hans te noemen, eventueel als Zanger Hans x Joël Borelli.
+  for (const [naam, tekst] of [['index.html', home], ['spelregels.html', spelregels]]) {
+    assert.ok(tekst.includes('Zanger Hans x Joël Borelli'), `${naam} noemt de gastheer bij de afgesproken naam`);
+    assert.ok(!/(?<!Zanger Hans x )Joël Borelli/.test(tekst), `${naam} noemt Joël Borelli nergens zonder Zanger Hans`);
+    assert.ok(!/Joël(?! Borelli)/.test(tekst), `${naam} noemt hem nergens alleen bij zijn voornaam`);
+  }
 });
