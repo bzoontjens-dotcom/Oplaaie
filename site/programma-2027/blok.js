@@ -198,7 +198,8 @@
     geluidKnop.classList.toggle('stil', !geluid);
     geluidKnop.setAttribute('aria-label', geluid ? 'Zet het geluid uit' : 'Zet het geluid aan');
     if (!score) return;
-    score.hidden = false;
+    // de rij met wat je vond staat er pas na de eerste vondst; daarvoor staat de uitleg op het gordijn zelf
+    score.hidden = !gezien.length;
     rek.innerHTML = gezien.map(function(n){ return '<button type="button" class="doek-plek' + (n === nieuw ? ' nieuw' : '') + '" data-n="' + n + '" aria-label="Bekijk opnieuw: ' + VONDSTEN[n].zin + '">' + VONDSTEN[n].beeld.replace(/ mask="[^"]*"/, '') + '</button>'; }).join('') + new Array(ELF - gezien.length + 1).join('<i class="doek-plek"></i>');
     if (gezien.length >= ELF) stand.innerHTML = '<b>Alle elf gevonden.</b> De elfde viert thuis mee: van elke tafel gaat een deel naar {{DOEL}}. <a href="#elfde">Lees hoe</a><br><a class="btn bestel" href="#bestellen">Bestel je tafel</a>';
     else if (!gezien.length) stand.innerHTML = '<b>0 van de 11</b> gevonden. ' + (muis ? 'Klik op het gordijn en zoek met je muis.' : 'Tik op het gordijn en zoek met je vinger.') + ' Of trek aan het koord.';

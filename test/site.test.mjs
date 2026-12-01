@@ -149,11 +149,13 @@ test('alle links en plaatjes op de pagina\'s bestaan', async () => {
 test('de weg naar de ticketshop is kort, en op factuur bestellen kan', () => {
   // De volgorde op de homepage: de elfde, de avond, de tafels en dan meteen bestellen. Vragen en spelregels komen daarna.
   const plek = (id) => home.indexOf(`id="${id}"`);
-  const volgorde = ['wat', 'elfde', 'avond', 'tafels', 'bestellen', 'faq', 'spelregels', 'contact'];
+  // Sinds 1 december 2026 staan de spelregels in het kort bij de prijzen, vlak voor het bestellen.
+  // Sinds 1 december 2026 (testversie): eerst de avond, de tafels en bestellen, daarna het verhaal van de elfde.
+  const volgorde = ['wat', 'avond', 'tafels', 'spelregels', 'bestellen', 'elfde', 'faq', 'contact'];
   for (let i = 1; i < volgorde.length; i++) assert.ok(plek(volgorde[i - 1]) > 0 && plek(volgorde[i - 1]) < plek(volgorde[i]), `${volgorde[i - 1]} staat voor ${volgorde[i]}`);
   // Het losse blok over het goede doel is opgegaan in de elfde. Het adres /#doel blijft werken.
   assert.ok(!home.includes('class="band blauw doelen"'), 'het losse blok over het doel is weg');
-  assert.ok(plek('elfde') < plek('doel') && plek('doel') < plek('avond'), '/#doel komt uit bij de elfde');
+  assert.ok(plek('elfde') < plek('doel') && plek('doel') < plek('faq'), '/#doel komt uit bij de elfde');
   assert.ok(plat(home).includes('De rest van het tafelgeld betaalt de avond.'), 'er staat eerlijk bij dat de rest van het tafelgeld de avond betaalt (bij de vraag)');
   for (const tekst of [plat(home), plat(spelregels)]) assert.match(tekst, /niet online afrekenen/, 'op factuur bestellen staat erbij');
 });
@@ -222,11 +224,25 @@ test('de gastheer staat nog nergens bij naam', () => {
   assert.match(home, /<div class="doek" id="doek">/, 'de rode gordijnen hangen er');
   assert.match(home, /<button type="button" class="doek-kijk"/, 'je kunt gluren');
   // De wegwijzer staat bij Wat is het, niet in de opening: daar hoort één boodschap en één knop.
-  assert.match(home.slice(home.indexOf('id="wat"'), home.indexOf('id="elfde"')), /<a href="#gordijn">Gluur alvast mee<\/a>/, 'bij Wat is het staat een wegwijzer naar de gordijnen');
+  assert.match(home.slice(home.indexOf('id="wat"'), home.indexOf('id="avond"')), /<a href="#gordijn">Gluur alvast mee<\/a>/, 'bij Wat is het staat een wegwijzer naar de gordijnen');
   assert.match(home, /id="gordijn"/, 'de gordijnen hebben een eigen adres: /#gordijn');
   assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('var ONTHULLING = null;'), 'de bekendmaking is nog leeg, dus de naam staat nergens');
   assert.match(home, /<button type="button" class="doek-koord"/, 'er hangt een koord');
   assert.equal((bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].match(/\{ zin: '/g) || []).length, 11, 'er zijn elf verrassingen');
   assert.ok(!bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('{{'), 'in het script staat de naam van het doel ingevuld');
   assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes("new Date('2026-12-15T11:11:00+01:00')"), 'de klok telt af naar de bekendmaking');
+});
+
+test('zo staat jouw tafel erbij, en de strook met bedrijven', async () => {
+  const { alsTekst } = await import('../bouw.mjs');
+  assert.match(home, /id="jouwtafel"/, 'het blok met je eigen tafel staat bij Tafels');
+  assert.ok(home.indexOf('id="jouwtafel"') > home.indexOf('class="cards"') && home.indexOf('id="jouwtafel"') < home.indexOf('id="bestellen"'), 'het staat onder de prijskaarten, voor het bestellen');
+  assert.match(home, /<input id="jtNaam"/, 'je kunt je bedrijfsnaam typen');
+  assert.match(home, /<script src="\/tafel.js"><\/script>/, 'het script wordt geladen');
+  assert.ok(plat(home).includes('Een impressie. De echte tafel en het bordje kunnen er anders uitzien.'), 'er staat bij dat het een impressie is');
+  const tafel = bestanden.find(([p]) => p === 'tafel.js')[1];
+  assert.ok(!/fetch\((?!url)/.test(tafel) && !/XMLHttpRequest|sendBeacon/.test(tafel), 'de getypte naam gaat nergens naartoe');
+  // zolang er geen bedrijven in instellingen.mjs staan, staat de strook nergens
+  if (!INSTELLINGEN.BEDRIJVEN.length) assert.ok(!home.includes('id="alerbij"') && !home.includes('{{BEDRIJVEN}}'), 'zonder bedrijven geen lege strook');
+  assert.equal(alsTekst([{ naam: 'A & B <x>', logo: '/img/bedrijven/a.svg' }, { naam: 'C' }]), '<li><img src="/img/bedrijven/a.svg" alt="A &amp; B &lt;x&gt;" loading="lazy"></li><li><span>C</span></li>', 'een bedrijf wordt een logo, of de naam als er geen logo is');
 });

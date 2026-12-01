@@ -38,6 +38,31 @@
   }
 
   if (gestart) openShop();
+
+  /* ---------- contact: op een telefoon eerst een knop, dan het formulier ---------- */
+  var stel = document.getElementById('stelVraag'), contactBand = document.getElementById('contact');
+  if (stel && contactBand && window.matchMedia && matchMedia('(max-width: 860px)').matches && !/#contact/.test(location.hash)) {
+    contactBand.classList.add('dicht'); stel.hidden = false;
+    stel.addEventListener('click', function(){
+      contactBand.classList.remove('dicht'); stel.hidden = true; stel.setAttribute('aria-expanded', 'true');
+      var eerste = document.getElementById('bedrijf'); if (eerste) eerste.focus();
+    });
+    // wie via een link naar het formulier komt (bijvoorbeeld om op factuur te bestellen), ziet het meteen
+    document.querySelectorAll('a[href$="#contact"]').forEach(function(a){ a.addEventListener('click', function(){ if (contactBand.classList.contains('dicht')) stel.click(); }); });
+  }
+
+  /* ---------- vragen: de eerste zes staan er, de rest achter "Meer vragen" ---------- */
+  var lijst = document.getElementById('faqLijst'), meer = document.getElementById('meerVragen');
+  if (lijst && meer && lijst.querySelector('details.meer')) {
+    lijst.classList.add('ingeklapt'); meer.hidden = false;
+    meer.addEventListener('click', function(){
+      var dicht = lijst.classList.toggle('ingeklapt');
+      meer.setAttribute('aria-expanded', dicht ? 'false' : 'true');
+      meer.textContent = dicht ? 'Meer vragen (' + lijst.querySelectorAll('details.meer').length + ')' : 'Minder vragen';
+    });
+    // wie via een link naar een verborgen vraag komt, ziet ze allemaal
+    if (location.hash && lijst.querySelector('details.meer ' + location.hash.replace(/[^#\w-]/g, ''))) meer.click();
+  }
   else {
     /* ---------- de melding zolang de verkoop nog niet gestart is ---------- */
     var tz = 'Europe/Amsterdam';

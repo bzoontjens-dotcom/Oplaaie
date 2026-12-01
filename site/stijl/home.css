@@ -132,3 +132,71 @@
 .wat .regel b{font-weight:inherit}
 .tafels .ster{margin-top:22px;font-size:15.5px;font-weight:700;color:var(--blauw)}
 .slotband h2{margin-bottom:26px}
+
+/* zo staat jouw tafel erbij: typ je bedrijfsnaam en zie hem op het bordje. Het script staat in /tafel.js */
+.jouwtafel{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-areas:"kop beeld" "doe beeld";grid-template-rows:auto 1fr;column-gap:48px;align-items:start;margin:36px 0 8px;padding:28px;border-radius:22px;background:var(--wit);border:1.5px solid var(--lijn);box-shadow:0 14px 34px rgba(14,29,74,.08)}
+.jouwtafel > *{min-width:0}
+.jt-kop{grid-area:kop}
+.jt-kop h3{margin:0;font-family:var(--kop);font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--blauw)}
+.jt-kop p{margin:10px 0 0;color:var(--muted)}
+.jt-beeld{grid-area:beeld;margin:0}
+.jt-beeld svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 26px rgba(14,29,74,.22)}
+.jt-beeld figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+.jt-doe{grid-area:doe;margin-top:22px}
+.jt-doe label{display:block;font-weight:800;font-size:14px;color:var(--blauw);margin-bottom:6px}
+.jt-doe input{box-sizing:border-box;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--blauw);border-radius:12px;font:inherit;font-size:18px;font-weight:700;color:var(--ink);background:var(--ivoor)}
+.jt-doe input:focus{outline:3px solid var(--oranje);outline-offset:2px}
+.jt-knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.jt-doe .kl{margin:12px 0 0;font-size:13px;color:var(--muted)}
+#jtNaamTekst{transition:opacity .15s}
+@media (max-width:860px){
+  .jouwtafel{grid-template-columns:1fr;grid-template-areas:"kop" "beeld" "doe";grid-template-rows:none;padding:18px;gap:16px}
+  .jt-doe{margin-top:0}
+  .jt-knoppen .btn{flex:1 1 auto}
+}
+
+/* deze bedrijven pruuven al veur: staat er alleen als er bedrijven in instellingen.mjs staan */
+.alerbij{margin-top:56px;padding-top:34px;border-top:2px dashed var(--lijn)}
+.alerbij .hand{margin:0 0 18px;font-family:var(--hand,'Caveat',cursive);font-weight:700;font-size:34px;line-height:1;color:var(--oranje)}
+.alerbij .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.alerbij .logos li{display:flex;align-items:center;justify-content:center;min-height:86px;padding:14px;border-radius:14px;background:var(--wit);border:1.5px solid var(--lijn)}
+.alerbij .logos img{display:block;max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain}
+.alerbij .logos span{font-weight:800;font-size:15px;text-align:center;color:var(--blauw)}
+.alerbij .logos li.leeg{border-style:dashed;color:var(--muted);font-weight:700;font-size:14px}
+.alerbij .voorbeeld{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:var(--oranje);color:var(--diep);font-weight:800;font-size:13px}
+
+/* ronde 1: in het kort, de spelregels in het kort, meer vragen */
+.wat .intro{margin-top:16px;font-size:18px;line-height:1.5}
+.wat .kort{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.wat .kort li{padding:14px 16px;border-radius:14px;background:var(--wit);border:1.5px solid var(--lijn)}
+.wat .kort b{display:block;font-size:16px;line-height:1.25;color:var(--blauw)}
+.wat .kort span{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--muted)}
+.wat .agenda{margin-top:18px;font-size:15px}
+@media (max-width:860px){.wat .photos{grid-template-columns:repeat(3,1fr);gap:8px}.wat .photos img,.wat .photos img:first-child{grid-column:auto;aspect-ratio:1/1;border-radius:10px}}
+@media (max-width:420px){.wat .kort{gap:8px}.wat .kort li{padding:11px 12px}.wat .kort b{font-size:14.5px}.wat .kort span{font-size:12.5px}}
+.regels-kort{margin-top:40px;padding:24px;border-radius:18px;background:var(--wit);border:1.5px solid var(--lijn)}
+.regels-kort h3{margin:0 0 12px;font-family:var(--kop);font-weight:400;font-size:22px;color:var(--blauw)}
+.regels-kort ul{margin:0;padding-left:18px}
+.regels-kort li{margin-bottom:8px;font-size:15.5px;line-height:1.45}
+.regels-kort li::marker{color:var(--oranje)}
+.regels-kort p{margin:12px 0 0;font-size:15px}
+.faq .list.ingeklapt details.meer{display:none}
+.faq .meervragen{margin-top:22px}
+.btn.lijn.licht{color:var(--ivoor);box-shadow:inset 0 0 0 2px var(--ivoor)}
+.btn.lijn.licht:hover{background:rgba(250,246,238,.1)}
+
+/* ronde 2: contact klapt op de telefoon open met een knop */
+.contact .stelvraag{margin-top:18px}
+@media (max-width:860px){.contact.dicht .formulier{display:none}}
+
+/* ronde 3: compactere prijskaarten op de telefoon */
+@media (max-width:600px){.tafels .card{padding:22px 20px}.card .prijs{font-size:40px;margin:8px 0 4px}.card .per{margin-bottom:10px}.card ul{margin-bottom:16px;font-size:15px}.card ul li{margin-bottom:3px}}
+.nw{white-space:nowrap}
+.tafels .onderkop{margin:12px 0 0;font-size:18px;color:var(--muted)}
+.bestellen .noten{grid-column:1}
+.bestellen .noten .kl{margin:0 0 8px}
+@media (max-width:860px){.bestellen .noten{margin-top:4px}}
+@media (min-width:861px){.bestellen .grid{row-gap:14px}.bestellen .shop{grid-column:2;grid-row:1 / span 2}}
+/* ronde 4: label op de eerste rij, de prijs in het slot */
+.tafels .card .label{align-self:flex-start;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:var(--oranje);color:var(--diep);font-weight:800;font-size:13px}
+.slotband .slotprijs{margin:14px auto 0;font-size:18px;font-weight:600;color:var(--ivoor)}
