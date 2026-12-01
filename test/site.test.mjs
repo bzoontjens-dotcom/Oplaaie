@@ -227,5 +227,6 @@ test('de gastheer staat nog nergens bij naam', () => {
   assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('var ONTHULLING = null;'), 'de bekendmaking is nog leeg, dus de naam staat nergens');
   assert.match(home, /<button type="button" class="doek-koord"/, 'er hangt een koord');
   assert.equal((bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].match(/\{ zin: '/g) || []).length, 11, 'er zijn elf verrassingen');
+  assert.ok(!bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('{{'), 'in het script staat de naam van het doel ingevuld');
   assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes("new Date('2026-12-15T11:11:00+01:00')"), 'de klok telt af naar de bekendmaking');
 });
