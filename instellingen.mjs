@@ -12,4 +12,13 @@ export const INSTELLINGEN = {
   // Zet dit op true en de kaart "Losse tickets" staat weer tussen de andere kaarten op de homepage.
   // In de pagina's staat de kaart tussen de regels ALS:LOSSE_TICKETS en EINDE:LOSSE_TICKETS.
   LOSSE_TICKETS: false,
+
+  // De bedrijven die al een tafel hebben, voor de strook "Deze bedrijven pruuven al veur" bij Bestellen.
+  // Zet een bedrijf er alleen in als het daar toestemming voor heeft gegeven.
+  // Per bedrijf: de naam, en zo mogelijk een logo in /img/bedrijven/ (liefst een svg of een png met een doorzichtige achtergrond).
+  //   { naam: 'Bedrijf B.V.', logo: '/img/bedrijven/bedrijf.svg' },
+  // Zonder logo komt de naam er als tekst te staan. Zolang de lijst leeg is, staat de strook nergens op de site.
+  // Oefenen kan met ?voorbeeld=1 achter het adres: dan staat de strook er met lege vakken.
+  BEDRIJVEN: [
+  ],
 };

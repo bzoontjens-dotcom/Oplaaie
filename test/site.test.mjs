@@ -230,3 +230,17 @@ test('de gastheer staat nog nergens bij naam', () => {
   assert.ok(!bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('{{'), 'in het script staat de naam van het doel ingevuld');
   assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes("new Date('2026-12-15T11:11:00+01:00')"), 'de klok telt af naar de bekendmaking');
 });
+
+test('zo staat jouw tafel erbij, en de strook met bedrijven', async () => {
+  const { alsTekst } = await import('../bouw.mjs');
+  assert.match(home, /id="jouwtafel"/, 'het blok met je eigen tafel staat bij Tafels');
+  assert.ok(home.indexOf('id="jouwtafel"') > home.indexOf('id="tafels"') && home.indexOf('id="jouwtafel"') < home.indexOf('class="cards"'), 'het staat boven de prijskaarten');
+  assert.match(home, /<input id="jtNaam"/, 'je kunt je bedrijfsnaam typen');
+  assert.match(home, /<script src="\/tafel.js"><\/script>/, 'het script wordt geladen');
+  assert.ok(plat(home).includes('Een impressie. De echte tafel en het bordje kunnen er anders uitzien.'), 'er staat bij dat het een impressie is');
+  const tafel = bestanden.find(([p]) => p === 'tafel.js')[1];
+  assert.ok(!/fetch\((?!url)/.test(tafel) && !/XMLHttpRequest|sendBeacon/.test(tafel), 'de getypte naam gaat nergens naartoe');
+  // zolang er geen bedrijven in instellingen.mjs staan, staat de strook nergens
+  if (!INSTELLINGEN.BEDRIJVEN.length) assert.ok(!home.includes('id="alerbij"') && !home.includes('{{BEDRIJVEN}}'), 'zonder bedrijven geen lege strook');
+  assert.equal(alsTekst([{ naam: 'A & B <x>', logo: '/img/bedrijven/a.svg' }, { naam: 'C' }]), '<li><img src="/img/bedrijven/a.svg" alt="A &amp; B &lt;x&gt;" loading="lazy"></li><li><span>C</span></li>', 'een bedrijf wordt een logo, of de naam als er geen logo is');
+});

@@ -75,6 +75,12 @@ De bekendmaking is al gebouwd. Op de dag zelf:
 
 Oefenen kan zonder iets te verklappen: zet `?generale=1` achter het adres (meteen open) of `?generale=15` (over vijftien tellen open).
 
+## Zo staat jouw tafel erbij, en de bedrijven die al een tafel hebben
+
+Bij Tafels staat een statafel met een bordje. Wie zijn bedrijfsnaam typt, ziet hem meteen op het bordje staan en kan het plaatje bewaren of op een telefoon doorsturen naar een collega. De naam blijft op het eigen apparaat en wordt ook in het contactformulier alvast ingevuld. Het script staat in `site/tafel.js`. Onder het beeld staat dat het een impressie is: de echte tafel en het bordje kunnen er anders uitzien.
+
+Bij Bestellen komt de strook "Deze bedrijven pruuven al veur" zodra er bedrijven in `instellingen.mjs` staan (`BEDRIJVEN`). Zet er alleen bedrijven in die daar toestemming voor hebben gegeven. Een logo zet je in `site/img/bedrijven/`; zonder logo komt de naam er als tekst. Zolang de lijst leeg is, staat de strook nergens. Met `?voorbeeld=1` achter het adres zie je hoe hij eruitziet.
+
 ## De volgorde van de homepage
 
 Sinds 25 november 2026 is de volgorde: de opening, wat is het, de elfde, de avond, de tafels, bestellen, de veelgestelde vragen, de spelregels, contact en een slot met de elfde. De ticketshop staat dus direct onder de prijzen.

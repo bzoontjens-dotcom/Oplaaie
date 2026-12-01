@@ -227,6 +227,59 @@
   <div class="wrap">
     <div class="kicker">Tafels</div>
     <h2>Wat je koopt en wat het kost</h2>
+    <!-- ZO STAAT JOUW TAFEL ERBIJ. Wie zijn bedrijfsnaam typt, ziet hem meteen op het bordje van een statafel staan,
+         en kan het plaatje bewaren of doorsturen naar een collega. De naam blijft op het eigen apparaat; het script staat in /tafel.js. -->
+    <div class="jouwtafel" id="jouwtafel">
+      <div class="jt-kop">
+        <h3>Zo staat jouw tafel erbij</h3>
+        <p>Typ je bedrijfsnaam en kijk hoe hij op je bordje komt te staan.</p>
+      </div>
+      <figure class="jt-beeld">
+        <svg id="jtBeeld" viewBox="0 0 1200 760" role="img" aria-label="Een impressie van een statafel voor tien op Veurpruuve, met een bordje met de naam van je bedrijf." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="jtLucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A8C"/><stop offset=".62" stop-color="#0E1D4A"/></linearGradient>
+            <linearGradient id="jtVloer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E2C1A"/><stop offset="1" stop-color="#1E140B"/></linearGradient>
+            <linearGradient id="jtBundel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD596" stop-opacity=".34"/><stop offset="1" stop-color="#FFD596" stop-opacity="0"/></linearGradient>
+            <radialGradient id="jtGloed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF9636" stop-opacity=".5"/><stop offset="1" stop-color="#FF9636" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1200" height="760" fill="url(#jtLucht)"/>
+          <g fill="none" stroke="#3B66CF" stroke-opacity=".22" stroke-width="3"><path d="M0 200Q600 40 1200 200"/><path d="M0 120Q600 -30 1200 120"/><path d="M150 0L300 560M450 0L520 560M750 0L680 560M1050 0L900 560"/></g>
+          <path d="M210 0h70L470 600H70z" fill="url(#jtBundel)"/><path d="M565 0h70l190 600H375z" fill="url(#jtBundel)"/><path d="M920 0h70l140 600H730z" fill="url(#jtBundel)"/>
+          <path d="M0 150Q600 260 1200 150" fill="none" stroke="#F7D77A" stroke-width="3"/>
+          <g id="jtVlaggen"></g>
+          <ellipse cx="600" cy="420" rx="430" ry="190" fill="url(#jtGloed)"/>
+          <g fill="#0A1538" opacity=".9" id="jtPubliek"></g>
+          <rect y="560" width="1200" height="200" fill="url(#jtVloer)"/>
+          <g stroke="#130C06" stroke-opacity=".55" stroke-width="3"><path d="M0 610h1200M0 668h1200"/></g>
+          <g fill="#9AA3BF"><rect x="286" y="486" width="16" height="190"/><rect x="898" y="486" width="16" height="190"/></g>
+          <g fill="#5B6587"><ellipse cx="294" cy="680" rx="58" ry="12"/><ellipse cx="906" cy="680" rx="58" ry="12"/></g>
+          <path d="M120 452h960v38q-24 16-48 0t-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0-48 0z" fill="#F1EADC"/>
+          <path d="M120 470h960" stroke="#F07D1A" stroke-width="8"/>
+          <rect x="108" y="432" width="984" height="24" rx="8" fill="#FAF6EE"/>
+          <g id="jtPullen"></g>
+          <ellipse cx="600" cy="440" rx="236" ry="10" fill="#000" opacity=".25"/>
+          <path d="M384 440 412 222h376l28 218z" fill="#FAF6EE" stroke="#F07D1A" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M384 440h432" stroke="#C99A5B" stroke-width="5"/>
+          <text x="600" y="276" text-anchor="middle" font-family="Caveat,'Segoe Print',cursive" font-weight="700" font-size="40" fill="#B3261E">Tafel van</text>
+          <text id="jtNaamTekst" x="600" y="358" text-anchor="middle" font-family="'Alfa Slab One',Rockwell,Georgia,serif" font-size="52" fill="#0E1D4A"><tspan x="600">Jouw bedrijf</tspan></text>
+          <text x="600" y="418" text-anchor="middle" font-family="Manrope,'Segoe UI',sans-serif" font-weight="700" font-size="17" letter-spacing="1.2" fill="#16307A">VEURPRUUVE · 4 FEBRUARI 2027</text>
+          <rect y="700" width="1200" height="60" fill="#0E1D4A"/>
+          <rect y="700" width="1200" height="4" fill="#F07D1A"/>
+          <text x="40" y="739" font-family="Manrope,'Segoe UI',sans-serif" font-weight="700" font-size="22" fill="#FAF6EE">Donderdag 4 februari 2027 · Bavaria Bierhal, Eindhoven</text>
+          <text x="1160" y="739" text-anchor="end" font-family="'Alfa Slab One',Georgia,serif" font-size="24" fill="#FF9636">veurpruuve.nl</text>
+        </svg>
+        <figcaption>Een impressie. De echte tafel en het bordje kunnen er anders uitzien.</figcaption>
+      </figure>
+      <div class="jt-doe" id="jtDoe" hidden>
+        <label for="jtNaam">Je bedrijfsnaam</label>
+        <input id="jtNaam" type="text" maxlength="40" autocomplete="organization" placeholder="Jouw bedrijf" enterkeyhint="done">
+        <div class="jt-knoppen">
+          <a class="btn bestel" href="#bestellen">Bestel deze tafel</a>
+          <button class="btn lijn" type="button" id="jtBewaar">Bewaar als plaatje</button>
+        </div>
+        <p class="kl">De naam die je typt, blijft op je eigen telefoon of computer. We slaan hem nergens op.</p>
+      </div>
+    </div>
     <div class="cards">
       <div class="card blauw">
         <h3>Eigen tafel</h3>
@@ -310,6 +363,12 @@
       <noscript><p style="text-align:center"><a href="https://weeztix.shop/5svtfens">Open de ticketshop</a></p></noscript>
     </div>
   </div>
+  <!-- ALS:BEDRIJVEN -->
+  <div class="wrap alerbij" id="alerbij">
+    <p class="hand">Deze bedrijven pruuven al veur</p>
+    <ul class="logos">{{BEDRIJVEN}}</ul>
+  </div>
+  <!-- EINDE:BEDRIJVEN -->
 </section>
 
 <section class="band faq blauw" id="faq">
@@ -408,6 +467,7 @@
 </footer>
 <script src="/site.js"></script>
 <script src="/home.js"></script>
+<script src="/tafel.js"></script>
 <!-- BLOK 2027: het script van het blok "heel Lampegat viert mee" -->
 <script src="/programma-2027/blok.js"></script>
 <!-- BLOK 2027: einde -->
