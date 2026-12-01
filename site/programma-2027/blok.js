@@ -75,3 +75,15 @@
     addEventListener('resize', schuif); schuif();
   }
 })();
+
+/* De rode gordijnen bij de gastheer: tikken laat ze even op een kier gaan, daarna vallen ze weer dicht. */
+(function(){
+  var doek = document.getElementById('doek');
+  if (!doek) return;
+  var klok;
+  doek.addEventListener('click', function(){
+    doek.classList.add('kier');
+    clearTimeout(klok);
+    klok = setTimeout(function(){ doek.classList.remove('kier'); }, 2200);
+  });
+})();

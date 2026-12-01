@@ -172,7 +172,17 @@
     <div class="p27-intro">
       <div class="kicker">De avond</div>
       <h2>Van inloop tot de letste 3 uurkes</h2>
-      <p class="gastheer"><span class="hand">Jullie gastheer</span>De gordijnen blijven nog even dicht. Wie de avond aan elkaar praat en zingt, en wie er verder op het podium staan, maken we binnenkort bekend.</p>
+      <p class="gastheer"><span class="hand">Jullie gastheer</span>De gordijnen blijven nog even dicht. Half december 2026 gaan ze open en zie je wie de avond aan elkaar praat en zingt. Wie er verder op het podium staan, maken we later bekend.</p>
+      <!-- DE RODE GORDIJNEN. Dicht tot de gastheer bekend is. Wie erop tikt, mag even gluren en ziet een vraagteken.
+           Bij de bekendmaking: zet de foto in de plaats van het vraagteken en geef de knop de klasse "open". -->
+      <button type="button" class="doek" id="doek" aria-label="Gluur achter de gordijnen. De gastheer maken we half december 2026 bekend.">
+        <span class="doek-podium" aria-hidden="true"><span class="doek-licht"></span><span class="doek-vraag">?</span></span>
+        <span class="doek-gordijn links" aria-hidden="true"></span>
+        <span class="doek-gordijn rechts" aria-hidden="true"></span>
+        <span class="doek-kap" aria-hidden="true"></span>
+        <span class="doek-bord" aria-hidden="true"><span class="hand">Wie o wie?</span><span class="doek-wanneer">Half december 2026 gaan de gordijnen open</span></span>
+        <span class="doek-tip" aria-hidden="true">Tik om te gluren</span>
+      </button>
       <!-- RUIMTE VOOR DE FOTO EN DE QUOTE VAN DE GASTHEER. Zodra die er zijn, haal je de commentaartekens weg en vul je ze in:
       <figure><img src="/programma-2027/img/gastheer.webp" alt="De gastheer" width="840" height="1050" loading="lazy"></figure>
       <blockquote>Hier komt de quote.</blockquote>
