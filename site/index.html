@@ -79,7 +79,7 @@
       <ul class="kort">
         <li><b>Een eigen tafel voor tien</b><span>Een statafel met je bedrijfsnaam erop</span></li>
         <li><b>Eten en drinken geregeld</b><span>Eten erbij, en de drankjes tot 21.00 uur</span></li>
-        <li><b>Een avond vol muziek</b><span>De gastheer staat nog achter het gordijn. <a href="#gordijn">Gluur alvast mee</a></span></li>
+        <li><b>Een avond vol muziek</b><span data-na="kort">De gastheer staat nog achter het gordijn. <a href="#gordijn">Gluur alvast mee</a></span></li>
         <li><b>€&nbsp;111,- naar {{DOEL}}</b><span>Per tafel, het zit in de prijs. <a href="#elfde">Lees wat jouw tafel doet</a></span></li>
       </ul>
       <p class="agenda"><a href="/agenda/veurpruuve.ics">Zet donderdag 4 februari 2027 in je agenda</a><span class="voorstart"> en bestel je tafel vanaf dinsdag 1 december 2026, 11.11 uur</span></p>
@@ -107,13 +107,14 @@
     <div class="p27-intro">
       <div class="kicker">De avond</div>
       <h2>Zo loopt de avond</h2>
-      <p class="gastheer" id="gordijn"><span class="hand">Jullie gastheer</span>De gordijnen blijven nog even dicht. Op dinsdag 15 december 2026 om 11.11 uur gaan ze open. Tot die tijd mag je gluren.</p>
+      <p class="gastheer" id="gordijn" data-na="gordijn"><span class="hand">Jullie gastheer</span>De gordijnen blijven nog even dicht. Op dinsdag 15 december 2026 om 11.11 uur gaan ze open. Tot die tijd mag je gluren.</p>
       <!-- DE RODE GORDIJNEN. Dicht tot de gastheer bekend is, op dinsdag 15 december 2026 om 11.11 uur (de klok staat in blok.js).
            Het is een spelletje: wie op het gordijn tikt, mag gluren en zoekt met een zaklamp wat er op het podium staat.
            Er zijn elf verrassingen (ze staan in blok.js). Aan het koord kun je trekken, maar verder dan een kier gaat het niet;
            in die kier knipperen twee ogen, en wie blijft trekken krijgt een hand die het gordijn dichthoudt.
            Elke vondst doet iets (de discobal draait, de toeter toetert). Onder het doek staat het rek met wat je al vond.
-           De bekendmaking zelf is al gebouwd: vul ONTHULLING in blok.js en de gordijnen gaan op het afgesproken moment open.
+           De bekendmaking staat klaar: ONTHULLING in blok.js is ingevuld, dus de gordijnen gaan op het afgesproken moment vanzelf open.
+           De teksten met data-na wisselen op hetzelfde moment (zie site.js).
            Oefenen kan met ?generale=1 achter het adres (meteen open) of ?generale=15 (over vijftien tellen). Zie de README. -->
       <div class="doek" id="doek">
         <span class="doek-podium" aria-hidden="true"><span class="doek-vlaggen"></span><span class="doek-disco"></span><span class="doek-stof"></span><span class="doek-vondst" id="doekVondst"></span><span class="doek-voetlicht"></span></span>
@@ -135,15 +136,14 @@
         <span class="doek-confetti" id="doekConfetti" aria-hidden="true"></span>
       </div>
       <div class="doek-score" id="doekScore" hidden><div class="doek-rek" id="doekRek"></div><p id="doekStand"></p></div>
-      <!-- RUIMTE VOOR DE FOTO EN DE QUOTE VAN DE GASTHEER. Zodra die er zijn, haal je de commentaartekens weg en vul je ze in:
-      <figure><img src="/programma-2027/img/gastheer.webp" alt="De gastheer" width="840" height="1050" loading="lazy"></figure>
+      <!-- RUIMTE VOOR EEN QUOTE VAN DE GASTHEER. Zodra die er is, haal je de commentaartekens weg en vul je hem in:
       <blockquote>Hier komt de quote.</blockquote>
       -->
     </div>
     <div>
       <ol class="p27-tijden" id="tijden">
         <li><span class="t">16.00</span><div><b>Inloop</b></div></li>
-        <li><span class="t">17.00</span><div><b>Het programma begint</b><span>De gastheer trapt af.</span></div></li>
+        <li><span class="t">17.00</span><div><b>Het programma begint</b><span data-na="trapt">De gastheer trapt af.</span></div></li>
         <li><span class="t woord">eerste helft</span><div><b>Het rondje van de zaak</b><span>De veiling van de federatie, met onder meer een optreden van de Stadshofkapel en een schilderij op maat van Peer Retera. Meebieden mag, het moet niet.</span></div></li>
         <li><span class="t">21.00</span><div><b>Veurpruuve is afgelopen</b><span>Daarna is de Bierhal open voor iedereen. Je drankjes betaal je dan zelf.</span></div></li>
         <li class="meeloper" aria-hidden="true"><svg class="pul" viewBox="0 0 170 156" aria-hidden="true" focusable="false"><use href="#p27-pul"/></svg></li>
@@ -399,7 +399,7 @@
       <details><summary>Wat als het niet doorgaat?</summary><p>Gaat de avond niet door, dan krijgt iedereen zijn geld terug.</p></details>
       <details class="meer"><summary>Voor wie is dit?</summary><p>Voor bedrijven die hun klanten, relaties of eigen team een avond carnaval op niveau willen bieden. Ondernemers, directies, salesteams, kantoren, familiebedrijven.</p></details>
       <details class="meer"><summary>Wat is {{DOEL}}?</summary><p>Het goede doel van Veurpruuve, van de Federatie Eindhovens Carnaval. Carnaval is van iedereen, maar wie een beperking heeft, niet meer naar buiten kan, in het ziekenhuis ligt of rondkomt met te weinig geld, staat vaak aan de kant. {{DOEL}} doet twee dingen: meer mensen laten meedoen, van de optocht tot het feest zelf, en carnaval brengen naar wie niet naar Lampegat kan komen, met optredens, middagen vol muziek en bezoek van de Stadsprins. Kun jij niet naar carnaval, dan komt carnaval naar jou.</p></details>
-      <details class="meer"><summary>Wie staat er op het podium?</summary><p>De gastheer maken we op dinsdag 15 december 2026 om 11.11 uur bekend. Wie er verder op het podium staan, volgt daarna.</p></details>
+      <details class="meer"><summary>Wie staat er op het podium?</summary><p data-na="podium">De gastheer maken we op dinsdag 15 december 2026 om 11.11 uur bekend. Wie er verder op het podium staan, volgt daarna.</p></details>
       <details class="meer"><summary>Tot hoe laat duurt het?</summary><p>De inloop is vanaf 16.00 uur, het programma begint om 17.00 uur en om 21.00 uur is Veurpruuve afgelopen. Daarna zijn er de letste 3 uurkes: de Bierhal is dan open voor iedereen en je betaalt je drankjes zelf. Om 00.00 uur sluit de Bierhal.</p></details>
       <details class="meer"><summary>Hoe werkt het rondje van de zaak?</summary><p>Op de avond zelf veilt de federatie een aantal kavels, onder meer een optreden van de Stadshofkapel en een schilderij op maat van Peer Retera. Meebieden mag, het moet niet. De opbrengst gaat naar {{DOEL}}.</p></details>
       <details class="meer"><summary>Is er parkeergelegenheid?</summary><p>Het Stadhuisplein ligt midden in de stad. Parkeergarages Stadhuisplein en Heuvel liggen op loopafstand, het station op tien minuten. We raden aan om niet met de auto te komen, want er is drank inbegrepen.</p></details>

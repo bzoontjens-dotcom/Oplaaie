@@ -38,7 +38,7 @@ test('de naam van het goede doel is overal ingevuld', () => {
 });
 
 test('de teksten van het vorige programma zijn weg', () => {
-  const oud = [/\bHans\b/, /Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
+  const oud = [/Oplaaie/i, /laaiklep/i, /bakwagen/i, /Muziekspeelplaats/i, /exclusief\s+(21%\s+)?btw/i, /staantafel voor acht/i, /bijkopen/i,
     /26(\s|&nbsp;)november/i, /veiling van de eerste rij/i, /onder de hamer/i, /winstoogmerk/i, /1\.600,-/, /2\.400,-/, /eerste-rij/, /\/beheer/, /dertig adressen/i];
   for (const [pad, inhoud] of bestanden) for (const patroon of oud) assert.ok(!patroon.test(inhoud), `in ${pad} staat nog ${patroon}`);
 });
@@ -215,22 +215,35 @@ test('de formulieren lopen via Netlify Forms', () => {
   assert.ok(plat(home).includes('info@veurpruuve.nl'));
 });
 
-test('de gastheer staat nog nergens bij naam', () => {
-  // Op verzoek van het management van de gastheer (1 december 2026) blijven de gordijnen dicht tot de bekendmaking, rond half december 2026.
-  // De tekst met de naam staat klaar in commit d0838ab: bij de bekendmaking zet je die terug en draai je deze test om.
-  for (const [pad, inhoud] of bestanden) for (const patroon of [/\bHans\b/, /Borelli/i, /Jo[ëe]l/i]) assert.ok(!patroon.test(inhoud), `in ${pad} staat ${patroon}`);
-  assert.ok(plat(home).includes('De gordijnen blijven nog even dicht.'), 'op de homepage staat dat de gastheer later bekend wordt');
+test('de bekendmaking van de gastheer staat klaar en verklapt vooraf niets', async () => {
+  // De gastheer is Zanger Hans x Joël Borelli. Tot dinsdag 15 december 2026 om 11.11 uur blijven de gordijnen dicht.
+  // De naam staat daarom niet in de pagina's zelf, maar alleen in de twee scripts die op het moment zelf de gordijnen
+  // openen (blok.js) en de teksten wisselen (site.js).
+  const blok = bestanden.find(([p]) => p === 'programma-2027/blok.js')[1], sitejs = bestanden.find(([p]) => p === 'site.js')[1];
+  for (const [pad, inhoud] of bestanden) {
+    if (pad === 'programma-2027/blok.js' || pad === 'site.js') continue;
+    for (const patroon of [/\bHans\b/, /Borelli/i, /Jo[ëe]l/i]) assert.ok(!patroon.test(inhoud), `in ${pad} staat ${patroon}`);
+  }
+  assert.ok(plat(home).includes('De gordijnen blijven nog even dicht.'), 'voor de bekendmaking staat op de homepage dat de gastheer later bekend wordt');
   assert.ok(plat(home).includes('Op dinsdag 15 december 2026 om 11.11 uur gaan ze open'), 'de datum van de bekendmaking staat erbij');
   assert.match(home, /<div class="doek" id="doek">/, 'de rode gordijnen hangen er');
   assert.match(home, /<button type="button" class="doek-kijk"/, 'je kunt gluren');
   // De wegwijzer staat bij Wat is het, niet in de opening: daar hoort één boodschap en één knop.
   assert.match(home.slice(home.indexOf('id="wat"'), home.indexOf('id="avond"')), /<a href="#gordijn">Gluur alvast mee<\/a>/, 'bij Wat is het staat een wegwijzer naar de gordijnen');
   assert.match(home, /id="gordijn"/, 'de gordijnen hebben een eigen adres: /#gordijn');
-  assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('var ONTHULLING = null;'), 'de bekendmaking is nog leeg, dus de naam staat nergens');
+  // de bekendmaking is ingevuld, en de foto's staan er
+  assert.match(blok, /var ONTHULLING = \{ naam: 'Zanger Hans x Joël Borelli'/, 'de naam van de gastheer staat klaar in blok.js');
+  for (const foto of blok.match(/\/programma-2027\/img\/[\w-]+\.webp/g) || []) assert.ok(await bestaat(foto.slice(1)), `de foto ${foto} bestaat`);
+  assert.equal((blok.match(/\/programma-2027\/img\/[\w-]+\.webp/g) || []).length, 2, 'er staan twee foto\'s klaar: Hans op het podium en Joël rechtsonder');
+  // beide scripts kijken naar hetzelfde tijdstip
+  for (const [naam, script] of [['blok.js', blok], ['site.js', sitejs]]) assert.ok(script.includes("new Date('2026-12-15T11:11:00+01:00')"), `${naam} kijkt naar dinsdag 15 december 2026, 11.11 uur`);
+  // elke plek die na de bekendmaking een andere tekst krijgt, heeft die tekst ook echt klaarstaan
+  const plekken = new Set([...home.matchAll(/data-na="(\w+)"/g), ...spelregels.matchAll(/data-na="(\w+)"/g)].map((m) => m[1]));
+  assert.deepEqual([...plekken].sort(), ['gordijn', 'kort', 'podium', 'regel', 'trapt'], 'de vijf plekken waar de gastheer genoemd wordt');
+  for (const plek of plekken) assert.match(sitejs, new RegExp(`\\b${plek}: `), `voor ${plek} staat de tekst van na de bekendmaking klaar`);
   assert.match(home, /<button type="button" class="doek-koord"/, 'er hangt een koord');
-  assert.equal((bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].match(/\{ zin: '/g) || []).length, 11, 'er zijn elf verrassingen');
-  assert.ok(!bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes('{{'), 'in het script staat de naam van het doel ingevuld');
-  assert.ok(bestanden.find(([p]) => p === 'programma-2027/blok.js')[1].includes("new Date('2026-12-15T11:11:00+01:00')"), 'de klok telt af naar de bekendmaking');
+  assert.equal((blok.match(/\{ zin: '/g) || []).length, 11, 'er zijn elf verrassingen');
+  assert.ok(!blok.includes('{{'), 'in het script staat de naam van het doel ingevuld');
 });
 
 test('zo staat jouw tafel erbij, en de strook met bedrijven', async () => {

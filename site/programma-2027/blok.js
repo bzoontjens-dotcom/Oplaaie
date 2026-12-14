@@ -112,11 +112,13 @@
   var TIP_DICHT = muis ? 'Klik om te gluren' : 'Tik om te gluren', TIP_ZOEK = muis ? 'Zoek met je muis' : 'Veeg met je vinger om te zoeken';
 
   /* --- DE BEKENDMAKING ---
-     Tot het zover is, blijft dit leeg (null). Dan staat de naam nergens in de site.
-     Op de dag zelf vul je het in en zet je de site kort voor het moment live, bijvoorbeeld:
-       var ONTHULLING = { naam: 'De naam', foto: '/programma-2027/img/gastheer.webp' };
-     De gordijnen gaan dan vanzelf open op het tijdstip van OPEN, ook bij wie op dat moment al op de pagina zit. */
-  var ONTHULLING = null;
+     De gastheer is Zanger Hans x Joël Borelli. De gordijnen gaan vanzelf open op het tijdstip van OPEN,
+     ook bij wie op dat moment al op de pagina zit. Tot dat moment blijft alles dicht en staat de naam nergens in beeld:
+     hij staat alleen hier en in site.js (de teksten voor na de bekendmaking), niet in de pagina's zelf.
+     Het beeld volgt de flyer: Zanger Hans groot op het podium, Joël rechtsonder.
+     Zet je ONTHULLING terug op null, dan blijven de gordijnen dicht. */
+  var ONTHULLING = { naam: 'Zanger Hans x Joël Borelli', regels: ['Zanger Hans', 'x Joël Borelli'], foto: '/programma-2027/img/gastheer.webp', bij: 'Zanger Hans',
+    tweede: { foto: '/programma-2027/img/gastheer-joel.webp', bij: 'Joël Borelli' } };
   var OPEN = new Date('2026-12-15T11:11:00+01:00').getTime();
   // Oefenen zonder dat er iets verklapt wordt: ?generale=1 (meteen open) of ?generale=15 (over vijftien tellen).
   var generale = /[?&]generale=(\d+)/.exec(location.search), proef = false;
@@ -421,10 +423,13 @@
     if (isOpen || !ONTHULLING) return;
     isOpen = true; if (open) dicht(); y0 = null; stopLes();
     var ster = document.getElementById('doekSter'), naam = document.createElement('span'), hand = document.createElement('span'), vet = document.createElement('b');
-    if (ONTHULLING.foto) { var foto = document.createElement('img'); foto.src = ONTHULLING.foto; foto.alt = ONTHULLING.naam; ster.appendChild(foto); }
+    if (ONTHULLING.foto) { var foto = document.createElement('img'); foto.src = ONTHULLING.foto; foto.alt = ONTHULLING.bij || ONTHULLING.naam; ster.appendChild(foto); }
     else ster.insertAdjacentHTML('beforeend', T('<rect x="14" y="8" width="92" height="104" rx="10" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/><text x="60" y="58" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="10" fill="#FAF6EE">Hier komt</text><text x="60" y="72" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="10" fill="#FAF6EE">de foto</text>'));
-    naam.className = 'doek-naam'; hand.className = 'hand'; hand.textContent = 'Jullie gastheer'; vet.textContent = ONTHULLING.naam;
+    naam.className = 'doek-naam'; hand.className = 'hand'; hand.textContent = 'Jullie gastheer';
+    // de naam op het bord: op twee regels als dat is opgegeven, anders op één
+    (ONTHULLING.regels || [ONTHULLING.naam]).forEach(function(regel, i){ if (i) vet.appendChild(document.createElement('br')); vet.appendChild(document.createTextNode(regel)); });
     naam.appendChild(hand); naam.appendChild(vet); ster.appendChild(naam);
+    if (ONTHULLING.tweede && ONTHULLING.tweede.foto) { var twee = document.createElement('img'); twee.className = 'doek-tweede'; twee.src = ONTHULLING.tweede.foto; twee.alt = ONTHULLING.tweede.bij || ''; ster.appendChild(twee); doek.classList.add('duo'); }
     if (proef) { var p = document.createElement('span'); p.className = 'doek-proef'; p.textContent = 'Generale repetitie'; doek.appendChild(p); }
     kijk.hidden = koord.hidden = geluidKnop.hidden = true; if (score) score.hidden = true;
     doek.classList.remove('trekt', 'veert', 'schud', 'golf', 'bobbelt', 'gluurt', 'schommelt', 'boos', 'grijpt'); doek.classList.add('open'); zet('--trek', '0px'); zet('--rek', 1);

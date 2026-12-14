@@ -302,6 +302,10 @@ button.doek-plek:focus-visible{outline:3px solid var(--oranje);outline-offset:2p
 .doek-naam{position:relative;display:block;margin:-6% 0 5%;padding:10px 14px 12px;border-radius:10px;background:var(--ivoor);color:var(--ink);text-align:center;transform:rotate(-2deg);box-shadow:0 10px 22px rgba(4,8,24,.5)}
 .doek-naam .hand{display:block;font-family:var(--hand);font-weight:700;font-size:28px;font-size:clamp(22px,7.4cqw,30px);line-height:1;color:var(--rood)}
 .doek-naam b{display:block;margin-top:2px;font-family:var(--kop);font-weight:400;font-size:22px;font-size:clamp(17px,6cqw,25px);line-height:1.08}
+/* de tweede foto staat rechtsonder, voor het naambord, zoals op de flyer. Namen staan hier bewust niet: zie blok.js */
+.doek-tweede{position:absolute;z-index:2;right:-13%;bottom:0;width:38%!important;height:auto!important;flex:none!important;filter:drop-shadow(0 6px 10px rgba(4,8,24,.45))}
+.doek.duo .doek-ster{top:20%}
+.doek.duo .doek-naam{margin:-7% 14% 12% -5%;padding-right:19%}
 .doek-proef{position:absolute;z-index:6;left:50%;top:17%;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:rgba(7,15,43,.7);color:#F7D77A;font-weight:800;font-size:12px;letter-spacing:.04em;white-space:nowrap}
 .doek.open{--o:1.14}
 .doek.open .doek-podium::after{opacity:1}
