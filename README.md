@@ -2,7 +2,7 @@
 
 De site van Veurpruuve, de zakelijke carnavalsavond van Lampegat op de donderdag voor carnaval. In 2027 is dat donderdag 4 februari 2027 in de Bavaria Bierhal op het Stadhuisplein in Eindhoven.
 
-De hoofdregel van 2027 is: "Wij pruuve veur, heel Lampegat viert mee." Het goede doel is Lampegat voor Iedereen, van de Federatie Eindhovens Carnaval. Die naam heeft de federatie op 25 november 2026 opgegeven; hij staat op één plek, in `instellingen.mjs`. De gastheer is Joël Borelli.
+De hoofdregel van 2027 is: "Wij pruuve veur, heel Lampegat viert mee." Het goede doel is Lampegat voor Iedereen, van de Federatie Eindhovens Carnaval. Die naam heeft de federatie op 25 november 2026 opgegeven; hij staat op één plek, in `instellingen.mjs`. De gastheer is Zanger Hans x Joël Borelli.
 
 ## Hoe de site is opgebouwd
 
@@ -52,13 +52,13 @@ Zonder script, en voor wie animaties heeft uitgezet, staat alles er meteen in de
 
 In het blok is ruimte gelaten voor wat nog komt. Zoek in `site/index.html` op `RUIMTE VOOR`:
 
-- De foto en de quote van de gastheer. Zet de foto in `site/programma-2027/img/` en haal de commentaartekens weg.
+- Een quote van de gastheer. De foto's staan er al, zie het stuk over de bekendmaking.
 - Een voorbeeld en een foto van het goede doel, in het verhaal bij de elfde.
 - Bij de elfde staat een kaart met een voorbeeld ("Neem iemand van zesentachtig"). Dat is een bedacht voorbeeld, geen bestaand persoon. Een echt voorbeeld van de federatie komt daarvoor in de plaats.
 
 ## De rode gordijnen en de bekendmaking van de gastheer
 
-De gastheer is geheim tot dinsdag 15 december 2026 om 11.11 uur. Tot die tijd staat zijn naam nergens in de site; een test bewaakt dat. In het blok over de avond hangen rode gordijnen (`site/index.html` bij "DE RODE GORDIJNEN", de opmaak in `blok.css`, het spel in `blok.js`). Het eigen adres is `/#gordijn`; bij "Wat is het" staat een wegwijzer ernaartoe. In de opening van de pagina staat bewust geen tweede knop.
+De gastheer is Zanger Hans x Joël Borelli. Hij is geheim tot dinsdag 15 december 2026 om 11.11 uur. Tot die tijd staat zijn naam nergens in de pagina's zelf; een test bewaakt dat. In het blok over de avond hangen rode gordijnen (`site/index.html` bij "DE RODE GORDIJNEN", de opmaak in `blok.css`, het spel in `blok.js`). Het eigen adres is `/#gordijn`; bij "Wat is het" staat een wegwijzer ernaartoe. In de opening van de pagina staat bewust geen tweede knop.
 
 Het spel:
 
@@ -67,11 +67,14 @@ Het spel:
 - Aan het koord kun je trekken: de gordijnen gaan tot een kier open en veren terug, en in de kier knipperen twee ogen.
 - Elke dag om 11.11 uur gaat er een golf door de gordijnen. Geluid klinkt alleen na een tik en is uit te zetten.
 
-De bekendmaking is al gebouwd. Op de dag zelf:
+De bekendmaking staat klaar (14 december 2026) en gaat vanzelf:
 
-1. Zet de foto in `site/programma-2027/img/` en vul in `blok.js` de regel `var ONTHULLING = null;` in, bijvoorbeeld `var ONTHULLING = { naam: 'De naam', foto: '/programma-2027/img/gastheer.webp' };`.
-2. Zet de teksten met de naam terug (ze staan in commit d0838ab) en draai de test "de gastheer staat nog nergens bij naam" om.
-3. Zet de site kort voor 11.11 uur live. De gordijnen blijven dicht tot de klok het tijdstip haalt en gaan dan vanzelf open, ook bij wie op dat moment al op de pagina zit. Vanaf het live zetten staat de naam wel al in de bestanden.
+- In `blok.js` is `ONTHULLING` ingevuld: de naam, de foto van Zanger Hans voor op het podium en de foto van Joël rechtsonder. Het beeld volgt de flyer: Hans boven, Joël onder. De foto's staan in `site/programma-2027/img/` en komen uit de presskit.
+- In `site.js` staan de teksten voor na de bekendmaking. Elke plek in de pagina's met `data-na="..."` krijgt op het moment zelf die tekst: bij Wat is het, boven de gordijnen, in de tijdlijn, bij de vragen en in de spelregels.
+- Beide scripts kijken naar hetzelfde tijdstip: dinsdag 15 december 2026, 11.11 uur. De gordijnen en de teksten wisselen op dat moment vanzelf, ook bij wie al op de pagina zit. Verandert het tijdstip, pas het dan op beide plekken aan.
+- De naam staat bewust alleen in die twee scripts en niet in de pagina's. Zo staat hij voor het moment nergens in beeld. Wie de bestanden zelf opent, kan hem vanaf het live zetten wel lezen.
+
+Na de bekendmaking nog te doen: de teksten van na de bekendmaking vast in de pagina's zetten (dan werken ze ook zonder script), en de naam opnemen in de gegevens voor zoekmachines bovenin `index.html`.
 
 Oefenen kan zonder iets te verklappen: zet `?generale=1` achter het adres (meteen open) of `?generale=15` (over vijftien tellen open).
 
