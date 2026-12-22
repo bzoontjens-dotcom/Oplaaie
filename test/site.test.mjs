@@ -46,7 +46,7 @@ test('de teksten van het vorige programma zijn weg', () => {
 test('het aanbod en de prijzen kloppen, inclusief btw', () => {
   const t = plat(home);
   for (const stuk of ['Eigen tafel € 1.500,- per tafel voor tien personen, inclusief btw', '€ 150,- per persoon',
-    'Tafel op de eerste rij € 2.000,- per tafel voor tien personen, inclusief btw', 'Zestien tafels, op is op', 'Eigen statafel met je bedrijfsnaam erop', 'Eten en drinken inbegrepen*',
+    'Tafel op de eerste rij € 2.000,- per tafel voor tien personen, inclusief btw', 'Veertien tafels, op is op', 'Eigen statafel met je bedrijfsnaam erop', 'Eten en drinken inbegrepen*',
     '* Drinken is inbegrepen tot 21.00 uur. Na 21.00 uur zijn de drankjes voor eigen rekening.', `€ 111,- naar ${INSTELLINGEN.DOEL}`, `Van elke tafel gaat € 111,- naar ${INSTELLINGEN.DOEL}.`, '€ 1,- per ticket'])
     assert.ok(t.includes(stuk), 'op de homepage ontbreekt: ' + stuk);
   const s = plat(spelregels);
@@ -131,7 +131,7 @@ test('alle links en plaatjes op de pagina\'s bestaan', async () => {
     const inhoud = metOpmerkingen.replace(/<!--[\s\S]*?-->/g, '');   // wat in een opmerking staat, is nog niet in gebruik
     const ids = new Set([...inhoud.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const [, soort, doel] of inhoud.matchAll(/\s(href|src|action)="([^"]+)"/g)) {
-      if (/^(https?:|mailto:|data:)/.test(doel)) continue;
+      if (/^(https?:|mailto:|tel:|data:)/.test(doel)) continue;
       const [route, anker] = doel.split('#');
       if (route === '' ) { assert.ok(ids.has(anker), `${pad}: het anker #${anker} bestaat niet`); continue; }
       if (doorverwijzingen.has(route)) {

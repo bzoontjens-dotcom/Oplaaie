@@ -148,7 +148,7 @@ De link onderaan gaat naar het vaste adres van de pagina (linkedin.com/company/1
 De prijzen staan in `site/index.html` en `site/spelregels.html`, en in de gegevens voor zoekmachines bovenin `site/index.html`. Alle prijzen zijn inclusief btw:
 
 - Eigen tafel voor tien: € 1.500,- per tafel, € 150,- per persoon.
-- Tafel op de eerste rij voor tien: € 2.000,- per tafel. Zestien tafels.
+- Tafel op de eerste rij voor tien: € 2.000,- per tafel. Veertien tafels (sinds 22 december 2026, er zijn krukken voor veertien).
 
 Van elke tafel gaat € 111,- naar het goede doel. Weeztix rekent € 1,- servicekosten per ticket, dus € 10,- per tafel.
 
