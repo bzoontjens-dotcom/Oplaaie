@@ -41,7 +41,7 @@ De verkoop start op dinsdag 1 december 2026 om 11.11 uur. Wil je een seintje, la
 
 De verkoop van Veurpruuve is gestart.
 
-Donderdag 4 februari 2027, Bavaria Bierhal, Stadhuisplein Eindhoven. Een eigen tafel voor tien kost € 1.500,- inclusief btw. Vooraan staan zestien zittafels voor € 2.000,-. Op is op.
+Donderdag 4 februari 2027, Bavaria Bierhal, Stadhuisplein Eindhoven. Een eigen tafel voor tien kost € 1.500,- inclusief btw. Vooraan staan veertien zittafels voor € 2.000,-. Op is op.
 
 Bij alles inbegrepen: drinken tot 21.00 uur, eten, het programma, de garderobe en de toiletten. Na 21.00 uur zijn de drankjes voor eigen rekening.
 
