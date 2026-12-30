@@ -23,6 +23,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# De filmpjes van de gastheer zijn groot. De browser mag ze een dag bewaren, dan hoeven ze niet steeds opnieuw geladen te worden.
+[[headers]]
+  for = "/gastheer/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
 # Agendabestanden openen direct in de agenda van de bezoeker.
 [[headers]]
   for = "/agenda/*"

@@ -7,6 +7,8 @@
 .hero .fade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(14,29,74,.35) 0%,rgba(14,29,74,.85) 70%),linear-gradient(180deg,rgba(14,29,74,0) 60%,var(--diep) 100%)}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 0 76px}
 .hero .medaille{width:min(360px,78vw,30vh)}
+/* op een breed scherm steekt de pet van de gastheer al onder de opening uit */
+@media (min-width:900px){.hero .wrap{padding:36px 0 30px}}
 /* de medaille is een knop: een tik strooit confetti */
 .hero .medaille{padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 .hero .medaille:hover{transform:rotate(-4deg) scale(1.03)}
