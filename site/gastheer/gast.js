@@ -254,7 +254,7 @@
 
   var naarBoven = function(){
     // zorg dat je hem helemaal ziet: het blok past net onder de menubalk
-    var r = gast.getBoundingClientRect(), kop = 76, hoog = podium.offsetHeight + (innerWidth < 900 ? zoek('.gast-tekst').offsetHeight + doe.offsetHeight : 30);
+    var r = gast.getBoundingClientRect(), kop = 76, hoog = podium.offsetHeight + (innerWidth < 900 ? zoek('.gast-tekst').offsetHeight + doe.offsetHeight : 92);
     if (r.top < kop - 6 || r.top + hoog > innerHeight) scrollTo({ top: Math.max(0, pageYOffset + r.top - Math.max(kop, (innerHeight - hoog) / 2 + kop / 2)), behavior: 'smooth' });
   };
   var knip = function(){

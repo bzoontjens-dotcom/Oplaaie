@@ -30,6 +30,7 @@
 .gast-blad::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:var(--oranje)}
 .gast-doe{order:4;position:relative;z-index:6;padding:36px 20px 0;background:var(--ivoor);color:var(--ink);text-align:center}
 .gast.leeft .gast-doe{min-height:156px}
+.gast.aan .gast-doe{padding-top:18px}
 .gast-lees{order:5;position:relative;z-index:5;margin-top:-1px;padding:12px 20px 0;background:var(--ivoor);color:var(--muted);text-align:center;font-size:14.5px}
 .gast-lees summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--blauw);list-style:none}
 .gast-lees summary::-webkit-details-marker{display:none}
@@ -202,7 +203,7 @@
 
 /* ---------- op een breed scherm: tekst links, hij rechts ---------- */
 @media (min-width:900px){
-  .gast{--j:clamp(600px,88vh,780px);--as:.5}
+  .gast{--j:clamp(490px,min(86vh,(100vh - 172px)/.86),780px);--as:.5}      /* zo past hij met de bediening altijd in beeld */
   .gast.leeft .gast-kolom{display:flex;flex-direction:column;position:absolute;z-index:8;left:max(20px,(100% - 1120px)/2);top:0;width:min(530px,46%);height:calc(var(--j)*.86);padding-top:calc(var(--j)*.13);pointer-events:none}
   .gast.leeft .gast-kolom > *{pointer-events:auto}
   .gast-tekst,.gast-doe{text-align:left;padding:0}
@@ -230,9 +231,9 @@
   .gast-slot .hand{font-size:46px}
   .gast-slot h2{font-size:clamp(36px,3.5vw,48px);line-height:1.08;margin-top:6px}
   .gast-slot p{display:block;margin:14px 0 0;font-size:17px;color:var(--ivoor);font-weight:600}
-  .gast.c-slot .gast-eind{justify-content:flex-start;flex-wrap:nowrap;margin-top:22px}
+  .gast.c-slot .gast-eind{justify-content:flex-start;flex-wrap:nowrap;width:max-content;margin-top:22px}
   .gast-eind .bestel{min-width:0}
-  .gast-eind .btn{padding:14px 20px;white-space:nowrap;box-shadow:0 8px 24px rgba(4,8,26,.5)}
+  .gast-eind .btn{flex:none;padding:14px 20px;white-space:nowrap;box-shadow:0 8px 24px rgba(4,8,26,.5)}
   .gast-eind .btn.lijn{min-height:56px;font-size:15.5px;background:var(--diep);color:var(--ivoor);box-shadow:inset 0 0 0 2px rgba(250,246,238,.6),0 8px 24px rgba(4,8,26,.5)}
   .gast-eind .btn.lijn:hover{background:var(--blauw)}
   .c-slot .gast-volk{transform:translateY(16%);transition:transform .8s cubic-bezier(.4,0,.2,1)}
@@ -244,8 +245,21 @@
   .gast-mee canvas{left:-105px;top:-18px;width:380px;height:380px}
   .gast-mee .ballon{font-size:17px;max-width:280px;bottom:90px}
 }
+/* een laptop met een laag venster */
+@media (min-width:900px) and (max-height:720px){
+  .gast.leeft .gast-kolom{padding-top:calc(var(--j)*.10)}
+  .gast-titel .hand,.gast-slot .hand{font-size:36px}
+  .gast-titel h2{font-size:46px}
+  .gast-titel p{margin-top:12px;max-width:46ch;font-size:17.5px}
+  .gast-begin{margin-top:18px}
+  .gast-zeg,.gast-zeg.lang{font-size:50px}
+  .gast-slot h2{font-size:38px}
+  .gast-slot p{margin-top:10px}
+  .gast.c-slot .gast-eind{margin-top:16px}
+}
 @media (min-width:600px) and (max-width:899px){.gast-stralen{width:1500px;height:1500px;margin:-750px 0 0 -750px}}
 @media (max-width:600px) and (max-height:700px){.gast{--j:clamp(372px,102vw,430px)}.gast.leeft .gast-tekst{height:130px;padding-top:26px}}
+@media (max-width:600px) and (max-height:600px){.gast{--j:clamp(290px,84vw,330px)}.gast.leeft .gast-tekst{height:112px;padding-top:22px}.gast-titel .hand,.gast-slot .hand{font-size:25px}.gast-titel h2{font-size:25px}.gast-slot h2{font-size:21px}.gast-zeg,.gast-zeg.lang{font-size:27px}}
 
 @keyframes gastdraai{to{transform:rotate(360deg)}}
 @keyframes gastwoord{from{transform:translateY(.22em) scale(.84)}}
