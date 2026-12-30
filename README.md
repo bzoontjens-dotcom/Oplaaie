@@ -17,6 +17,7 @@ De bron van de site staat in de map `site`. Bij elke uitrol draait Netlify een k
 | `site/site.js` | Het menu op een telefoon, het seintje bij de verkoopstart en de knoppen om de uitnodiging door te sturen. |
 | `site/stijl/veurpruuve.css` | De huisstijl voor alle pagina's: kleuren, lettertypen, knoppen, de kop en de voet. Een kleur of lettertype overal aanpassen doe je hier bovenaan. |
 | `site/stijl/home.css` | De opmaak van de onderdelen van de homepage. |
+| `site/gastheer/` | Het filmpje van de gastheer, met zijn eigen opmaak en script. Zie het stuk over de gastheer hieronder. |
 | `site/programma-2027/` | Het blok voor 2027: de elfde, met het verhaal van het goede doel, en de avond met de gastheer. Met de opmaak (`blok.css`), het script (`blok.js`) en het handschrift (`letters.css`). |
 | `site/spelregels.html` | De spelregels, de voorwaarden en de privacytekst. |
 | `site/agenda/` | De agendabestanden voor de verkoopstart en voor de avond. |
@@ -50,33 +51,31 @@ Op de rest van de homepage zitten er nog twee, in `site/home.js`: een tik op de 
 
 Zonder script, en voor wie animaties heeft uitgezet, staat alles er meteen in de eindstand: de elfde is vol en de tekst is te lezen.
 
-In het blok is ruimte gelaten voor wat nog komt. Zoek in `site/index.html` op `RUIMTE VOOR`:
+## De gastheer
 
-- Een quote van de gastheer. De foto's staan er al, zie het stuk over de bekendmaking.
-- Een voorbeeld en een foto van het goede doel, in het verhaal bij de elfde.
-- Bij de elfde staat een kaart met een voorbeeld ("Neem iemand van zesentachtig"). Dat is een bedacht voorbeeld, geen bestaand persoon. Een echt voorbeeld van de federatie komt daarvoor in de plaats.
+De gastheer is Zanger Hans x Joël Borelli. Sinds dinsdag 15 december 2026 is dat bekend, en zijn naam staat vast in de pagina's. Meteen onder de opening zit hij te wachten, los in de pagina, met een veel te lange das om. Wie de das doorknipt, zet hem aan. Hij praat 49 seconden en de pagina doet mee: er komen pullen op tafel, de naambordjes en het publiek verschijnen, het bier stijgt tot zijn kin als hij "bierzuipen" zegt, en als hij het over zijn schaar heeft, gaan alle dassen eraf. Daarna gaat hij weer zitten wachten, nu op jou, met de knop om een tafel te bestellen.
 
-## De rode gordijnen en de bekendmaking van de gastheer
+Waarom de das: de knip is meteen de tik die een browser nodig heeft voordat er geluid mag klinken. Er speelt dus nooit iets met geluid zonder dat de bezoeker het wil.
 
-De gastheer is Zanger Hans x Joël Borelli. Hij is geheim tot dinsdag 15 december 2026 om 11.11 uur. Tot die tijd staat zijn naam nergens in de pagina's zelf; een test bewaakt dat. In het blok over de avond hangen rode gordijnen (`site/index.html` bij "DE RODE GORDIJNEN", de opmaak in `blok.css`, het spel in `blok.js`). Het eigen adres is `/#gordijn`; bij "Wat is het" staat een wegwijzer ernaartoe. In de opening van de pagina staat bewust geen tweede knop.
+Het blok staat in `site/index.html` bij "DE GASTHEER". De bestanden staan in `site/gastheer/`:
 
-Het spel:
+| Bestand | Wat het is |
+| --- | --- |
+| `gast.js` | Bouwt het podium op en laat de pagina meedoen. Bij `ZINNEN` staat elk woord met het moment waarop hij het zegt, bij `AANWIJZINGEN` staat wat er van welke tot welke seconde gebeurt. |
+| `gast.css` | De opmaak. Bij elke aanwijzing (`c-bier`, `c-klok` enzovoort) staat hier wat hij doet. |
+| `joel.mp4` | Het filmpje zonder achtergrond: bovenin het beeld, onderin een masker. De pagina legt die twee op elkaar, zodat hij zonder kader in de pagina zit. Dit bestand laadt pas als iemand aan de das zit. |
+| `joel-wacht.mp4` en `joel-wacht.webp` | Hoe hij zit te wachten: een korte lus, en een foto voor zolang die nog niet geladen is. |
+| `film.mp4` en `film.jpg` | Het gewone filmpje met ondertiteling. Dat ziet iedereen zonder script, met animaties uit of met een oude browser. |
 
-- Tikken op het gordijn is gluren. Het podium is donker en je vinger of muis is de zaklamp. Wie niets doet, wordt na twee tellen geholpen: het licht zoekt dan zelf.
-- Er zijn elf verrassingen (de lijst `VONDSTEN` in `blok.js`). Wat iemand gevonden heeft, wordt in zijn eigen browser onthouden. Bij alle elf valt er confetti en staat er een knop naar het bestellen.
-- Aan het koord kun je trekken: de gordijnen gaan tot een kier open en veren terug, en in de kier knipperen twee ogen.
-- Elke dag om 11.11 uur gaat er een golf door de gordijnen. Geluid klinkt alleen na een tik en is uit te zetten.
+Goed om te weten:
 
-De bekendmaking staat klaar (14 december 2026) en gaat vanzelf:
+- Scrol je verder terwijl hij praat, dan loopt hij klein met je mee. Komt de ticketshop in beeld, dan stopt hij, zodat hij niet in de weg zit.
+- "Lees wat hij zegt" toont de hele tekst. Verandert het filmpje, pas dan ook die tekst, `ZINNEN` en `AANWIJZINGEN` aan.
+- Hij zegt zelf "111 euro naar Stichting Lampegat" en "tot negen uur". In beeld staan daarbij de afgesproken regels: € 111,- van elke tafel naar het goede doel, en na 21.00 uur zijn de drankjes voor eigen rekening.
+- Het adres is `/#gastheer`. Het oude adres `/#gordijn` komt op dezelfde plek uit.
+- Bij "De avond" staat de poster met de foto's uit de presskit (`site/programma-2027/img/`).
 
-- In `blok.js` is `ONTHULLING` ingevuld: de naam, de foto van Zanger Hans voor op het podium en de foto van Joël rechtsonder. Het beeld volgt de flyer: Hans boven, Joël onder. De foto's staan in `site/programma-2027/img/` en komen uit de presskit.
-- In `site.js` staan de teksten voor na de bekendmaking. Elke plek in de pagina's met `data-na="..."` krijgt op het moment zelf die tekst: bij Wat is het, boven de gordijnen, in de tijdlijn, bij de vragen en in de spelregels.
-- Beide scripts kijken naar hetzelfde tijdstip: dinsdag 15 december 2026, 11.11 uur. De gordijnen en de teksten wisselen op dat moment vanzelf, ook bij wie al op de pagina zit. Verandert het tijdstip, pas het dan op beide plekken aan.
-- De naam staat bewust alleen in die twee scripts en niet in de pagina's. Zo staat hij voor het moment nergens in beeld. Wie de bestanden zelf opent, kan hem vanaf het live zetten wel lezen.
-
-Na de bekendmaking nog te doen: de teksten van na de bekendmaking vast in de pagina's zetten (dan werken ze ook zonder script), en de naam opnemen in de gegevens voor zoekmachines bovenin `index.html`.
-
-Oefenen kan zonder iets te verklappen: zet `?generale=1` achter het adres (meteen open) of `?generale=15` (over vijftien tellen open).
+De rode gordijnen die tot de bekendmaking op deze plek hingen, staan in `archief/gordijnen-2026/`.
 
 ## Zo staat jouw tafel erbij, en de bedrijven die al een tafel hebben
 
@@ -210,6 +209,7 @@ In `archief` staat wat van de site af is, maar bewaard blijft. Netlify publiceer
 | Map | Wat het is |
 | --- | --- |
 | `archief/veiling/` | De veiling van de eerste rij, uitgezet op 24 november 2026. Met de biedpagina, de voorwaarden, de beheerpagina, de serverfuncties, de opzet van de database en de tests. Zie `archief/veiling/README.md`. |
+| `archief/gordijnen-2026/` | De rode gordijnen met het spelletje, die tot de bekendmaking van de gastheer op de homepage hingen. Vervangen op 30 december 2026. |
 | `archief/oplaaie-2027/` | Het vorige blok voor 2027, met de brief, de bakwagen en de route. |
 | `archief/ontwerp-richting-c/` | Het ontwerp waar dat blok op gebaseerd was. |
 | `archief/OPDRACHT-*.md` | De eerdere opdrachten. |

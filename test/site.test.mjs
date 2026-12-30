@@ -108,7 +108,7 @@ test('de speelse onderdelen staan erin, en werken ook zonder script', () => {
 });
 
 test('de afgesproken veelgestelde vragen staan erin', () => {
-  const vragen = [...home.matchAll(/<summary>(.*?)<\/summary>/g)].map((m) => m[1]);
+  const vragen = [...home.slice(home.indexOf('id="faqLijst"')).matchAll(/<summary>(.*?)<\/summary>/g)].map((m) => m[1]);
   for (const vraag of ['Wat kost het per persoon?', 'Wat zit erin?', 'We zijn met minder of meer dan tien. Wat dan?', 'Wie staat er op het podium?', 'Tot hoe laat duurt het?',
     `Wat is ${INSTELLINGEN.DOEL}?`, 'Wat doet mijn tafel voor het goede doel?', 'Hoe werkt het rondje van de zaak?', 'Kan ik annuleren, en krijg ik een factuur?',
     'Is dit hetzelfde als Roet Korte Put?', 'Wat als het niet doorgaat?'])
@@ -151,7 +151,7 @@ test('de weg naar de ticketshop is kort, en op factuur bestellen kan', () => {
   const plek = (id) => home.indexOf(`id="${id}"`);
   // Sinds 1 december 2026 staan de spelregels in het kort bij de prijzen, vlak voor het bestellen.
   // Sinds 1 december 2026 (testversie): eerst de avond, de tafels en bestellen, daarna het verhaal van de elfde.
-  const volgorde = ['wat', 'avond', 'tafels', 'spelregels', 'bestellen', 'elfde', 'faq', 'contact'];
+  const volgorde = ['gastheer', 'wat', 'avond', 'tafels', 'spelregels', 'bestellen', 'elfde', 'faq', 'contact'];
   for (let i = 1; i < volgorde.length; i++) assert.ok(plek(volgorde[i - 1]) > 0 && plek(volgorde[i - 1]) < plek(volgorde[i]), `${volgorde[i - 1]} staat voor ${volgorde[i]}`);
   // Het losse blok over het goede doel is opgegaan in de elfde. Het adres /#doel blijft werken.
   assert.ok(!home.includes('class="band blauw doelen"'), 'het losse blok over het doel is weg');
@@ -205,7 +205,7 @@ test('de feedback van de federatie: de avond verkoopt zichzelf, het doel staat e
   assert.ok(slot.includes('Donderdag 4 februari 2027. Zorg dat je erbij bent.') && !slot.slice(0, 200).includes('111'), 'het slot is een oproep, zonder het goede doel');
   assert.ok(home.indexOf('id="slot"') > home.indexOf('id="contact"'), 'het slot staat onderaan');
   assert.match(home, /<meta property="og:description" content="[^"]*€ 111,-[^"]*">/, 'het bedrag staat in de voorvertoning bij delen');
-  const vragen = [...home.matchAll(/<summary>(.*?)<\/summary>/g)].map((m) => m[1]);
+  const vragen = [...home.slice(home.indexOf('id="faqLijst"')).matchAll(/<summary>(.*?)<\/summary>/g)].map((m) => m[1]);
   assert.ok(vragen.indexOf('Wat doet mijn tafel voor het goede doel?') <= 2, 'de vraag over het goede doel staat bij de eerste drie');
 });
 
@@ -215,35 +215,47 @@ test('de formulieren lopen via Netlify Forms', () => {
   assert.ok(plat(home).includes('info@veurpruuve.nl'));
 });
 
-test('de bekendmaking van de gastheer staat klaar en verklapt vooraf niets', async () => {
-  // De gastheer is Zanger Hans x Joël Borelli. Tot dinsdag 15 december 2026 om 11.11 uur blijven de gordijnen dicht.
-  // De naam staat daarom niet in de pagina's zelf, maar alleen in de twee scripts die op het moment zelf de gordijnen
-  // openen (blok.js) en de teksten wisselen (site.js).
-  const blok = bestanden.find(([p]) => p === 'programma-2027/blok.js')[1], sitejs = bestanden.find(([p]) => p === 'site.js')[1];
-  for (const [pad, inhoud] of bestanden) {
-    if (pad === 'programma-2027/blok.js' || pad === 'site.js') continue;
-    for (const patroon of [/\bHans\b/, /Borelli/i, /Jo[ëe]l/i]) assert.ok(!patroon.test(inhoud), `in ${pad} staat ${patroon}`);
+test('de gastheer is bekend: zijn naam staat vast in de pagina\'s, en het theater met de gordijnen is weg', () => {
+  // Sinds dinsdag 15 december 2026 is bekend wie de gastheer is. De teksten staan daarom vast in de pagina's, ook zonder script.
+  const naam = 'Zanger Hans x Joël Borelli';
+  const t = plat(home);
+  for (const stuk of [`${naam} is jullie gastheer.`, `${naam} praat en zingt de avond aan elkaar.`, `${naam} trapt af.`, `${naam} is de gastheer. Hij praat en zingt de avond aan elkaar.`])
+    assert.ok(t.includes(stuk), 'op de homepage ontbreekt: ' + stuk);
+  assert.ok(plat(spelregels).includes(`De gastheer. ${naam} praat en zingt de avond aan elkaar.`), 'in de spelregels staat wie de gastheer is');
+  assert.ok(home.includes(`"performer":{"@type":"PerformingGroup","name":"${naam}"}`), 'zoekmachines weten wie de gastheer is');
+  // van het theater is niets over
+  for (const [pad, inhoud] of bestanden) for (const patroon of [/De gordijnen/, /data-na=/, /ONTHULLING/, /class="doek/, /15 december 2026 om 11\.11 uur/, /generale=/])
+    assert.ok(!patroon.test(inhoud), `in ${pad} staat nog ${patroon}`);
+  assert.match(home, /id="gordijn"/, 'het oude adres /#gordijn werkt nog: het komt uit bij de gastheer');
+});
+
+test('het filmpje van de gastheer: je knipt zijn das door, en dan begint hij', async () => {
+  const blok = home.slice(home.indexOf('<section class="gast"'), home.indexOf('</section>', home.indexOf('<section class="gast"')));
+  const js = bestanden.find(([p]) => p === 'gastheer/gast.js')[1], css = bestanden.find(([p]) => p === 'gastheer/gast.css')[1];
+  // het staat meteen onder de opening, voor Wat is het
+  assert.ok(home.indexOf('class="hero') < home.indexOf('id="gastheer"') && home.indexOf('id="gastheer"') < home.indexOf('id="wat"'), 'de gastheer zit meteen onder de opening');
+  assert.match(home.slice(home.indexOf('id="wat"'), home.indexOf('id="avond"')), /<a href="#gastheer">Kijk wat hij zegt<\/a>/, 'bij Wat is het staat een wegwijzer');
+  assert.match(blok, /<button class="btn gast-start" type="button">[\s\S]*?Knip zijn das door<\/button>/, 'de knop om te beginnen');
+  // zonder script, of met animaties uit, is er een gewoon filmpje met knoppen; er speelt niets vanzelf met geluid
+  assert.match(blok, /<video class="gast-film" controls playsinline preload="none" poster="\/gastheer\/film\.jpg" src="\/gastheer\/film\.mp4"/);
+  assert.ok(!/autoplay/.test(blok), 'er speelt niets vanzelf');
+  assert.match(js, /prefers-reduced-motion/, 'het script houdt rekening met wie animaties uit heeft staan');
+  // wat hij zegt, is ook te lezen
+  const tekst = plat(blok);
+  for (const stuk of ['Lees wat hij zegt', 'Je vat met tien een tafel', 'Jullie noemen dat netwerken, maar volgens mij is dat gewoon bierzuipen.', 'Ik zie jullie allemaal in Eindhoven bij Veurpruuve.'])
+    assert.ok(tekst.includes(stuk), 'in de uitgeschreven tekst ontbreekt: ' + stuk);
+  // in beeld staan de afgesproken regels, ook waar hij het korter zegt
+  for (const stuk of ['Na 21.00 uur', 'drankjes voor', 'eigen rekening', 'van elke tafel', INSTELLINGEN.DOEL, 'februari 2027']) assert.ok(js.includes(stuk), 'in beeld ontbreekt: ' + stuk);
+  // de bestanden zijn er, en zijn licht genoeg voor een telefoon
+  for (const [bestand, max] of [['joel.mp4', 9e6], ['joel-wacht.mp4', 6e5], ['joel-wacht.webp', 1e5], ['film.mp4', 1e7], ['film.jpg', 1.2e5]]) {
+    const maat = (await stat(path.join(UIT, 'gastheer', bestand))).size;
+    assert.ok(maat > 1000 && maat < max, `gastheer/${bestand} is ${maat} bytes`);
   }
-  assert.ok(plat(home).includes('De gordijnen blijven nog even dicht.'), 'voor de bekendmaking staat op de homepage dat de gastheer later bekend wordt');
-  assert.ok(plat(home).includes('Op dinsdag 15 december 2026 om 11.11 uur gaan ze open'), 'de datum van de bekendmaking staat erbij');
-  assert.match(home, /<div class="doek" id="doek">/, 'de rode gordijnen hangen er');
-  assert.match(home, /<button type="button" class="doek-kijk"/, 'je kunt gluren');
-  // De wegwijzer staat bij Wat is het, niet in de opening: daar hoort één boodschap en één knop.
-  assert.match(home.slice(home.indexOf('id="wat"'), home.indexOf('id="avond"')), /<a href="#gordijn">Gluur alvast mee<\/a>/, 'bij Wat is het staat een wegwijzer naar de gordijnen');
-  assert.match(home, /id="gordijn"/, 'de gordijnen hebben een eigen adres: /#gordijn');
-  // de bekendmaking is ingevuld, en de foto's staan er
-  assert.match(blok, /var ONTHULLING = \{ naam: 'Zanger Hans x Joël Borelli'/, 'de naam van de gastheer staat klaar in blok.js');
-  for (const foto of blok.match(/\/programma-2027\/img\/[\w-]+\.webp/g) || []) assert.ok(await bestaat(foto.slice(1)), `de foto ${foto} bestaat`);
-  assert.equal((blok.match(/\/programma-2027\/img\/[\w-]+\.webp/g) || []).length, 2, 'er staan twee foto\'s klaar: Hans op het podium en Joël rechtsonder');
-  // beide scripts kijken naar hetzelfde tijdstip
-  for (const [naam, script] of [['blok.js', blok], ['site.js', sitejs]]) assert.ok(script.includes("new Date('2026-12-15T11:11:00+01:00')"), `${naam} kijkt naar dinsdag 15 december 2026, 11.11 uur`);
-  // elke plek die na de bekendmaking een andere tekst krijgt, heeft die tekst ook echt klaarstaan
-  const plekken = new Set([...home.matchAll(/data-na="(\w+)"/g), ...spelregels.matchAll(/data-na="(\w+)"/g)].map((m) => m[1]));
-  assert.deepEqual([...plekken].sort(), ['gordijn', 'kort', 'podium', 'regel', 'trapt'], 'de vijf plekken waar de gastheer genoemd wordt');
-  for (const plek of plekken) assert.match(sitejs, new RegExp(`\\b${plek}: `), `voor ${plek} staat de tekst van na de bekendmaking klaar`);
-  assert.match(home, /<button type="button" class="doek-koord"/, 'er hangt een koord');
-  assert.equal((blok.match(/\{ zin: '/g) || []).length, 11, 'er zijn elf verrassingen');
-  assert.ok(!blok.includes('{{'), 'in het script staat de naam van het doel ingevuld');
+  // elke aanwijzing in het script heeft ook echt opmaak
+  const klassen = new Set([...js.matchAll(/'(c-[a-z]+)'\]/g)].map((m) => m[1]));
+  assert.ok(klassen.size >= 18, 'de aanwijzingen staan in het script');
+  for (const klasse of klassen) assert.ok(css.includes('.' + klasse), `voor ${klasse} staat geen opmaak in gast.css`);
+  assert.match(js, /getElementById\('shop'\)/, 'bij de ticketshop houdt hij zijn mond');
 });
 
 test('zo staat jouw tafel erbij, en de strook met bedrijven', async () => {
