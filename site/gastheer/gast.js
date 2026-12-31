@@ -14,7 +14,26 @@
   var zoek = function(k){ return gast.querySelector(k); };
   var film = zoek('.gast-film'), podium = zoek('.gast-podium'), doe = zoek('.gast-doe'), zeg = zoek('.gast-zeg');
   var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (rustig || !('IntersectionObserver' in window)) return;
+
+  /* ---------- doorsturen: het deelmenu van je telefoon, of de link op het klembord ---------- */
+  var stuur = zoek('.gast-stuur');
+  stuur.addEventListener('click', function(){
+    var link = 'https://veurpruuve.nl/#gastheer', tekst = 'Kijk even wat Zanger Hans x Jo\u00ebl Borelli over Veurpruuve zegt. Donderdag 4 februari 2027, Bavaria Bierhal Eindhoven.';
+    var wa = function(){ location.href = 'https://wa.me/?text=' + encodeURIComponent(tekst + ' ' + link); };
+    var kopieer = function(){
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst + ' ' + link).then(function(){ var oud = stuur.textContent; stuur.textContent = 'Gekopieerd, plak hem maar'; setTimeout(function(){ stuur.textContent = oud; }, 2600); }, wa); else wa();
+    };
+    // wie het deelmenu zelf wegtikt (AbortError), krijgt niets anders voor zijn neus
+    if (navigator.share) navigator.share({ title: 'Veurpruuve', text: tekst, url: link }).catch(function(e){ if (!e || e.name !== 'AbortError') kopieer(); }); else kopieer();
+  });
+  // Is hij uitgepraat, dan staat de deelknop in beeld. De ene browser laat onderin meer ruimte over dan de andere, dus meet het en schuif zo nodig een stukje op.
+  var knoppenInBeeld = function(){
+    var r = stuur.getBoundingClientRect(), te = r.bottom + 14 - innerHeight;
+    if (r.height && te > 0) scrollBy({ top: te, behavior: rustig ? 'auto' : 'smooth' });
+  };
+  // het gewone filmpje: de knoppen staan eronder
+  var metFilm = function(){ gast.classList.add('metfilm'); doe.hidden = false; film.addEventListener('ended', knoppenInBeeld); };
+  if (rustig || !('IntersectionObserver' in window)) { metFilm(); return; }
 
   /* ---------- tijden, in seconden van joel.mp4 ---------- */
   var EIND = 44.57, TEL = 60 / 126;           // het begin van het slot, en de duur van een tel in de muziek
@@ -87,7 +106,7 @@
   };
   var doek = document.createElement('canvas'); doek.width = doek.height = 880; doek.setAttribute('aria-hidden', 'true');
   var teken = null; try { teken = schilder(doek); } catch (e) {}
-  if (!teken) return;
+  if (!teken) { metFilm(); return; }
 
   /* ---------- het podium opbouwen ---------- */
   var KRUIS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
@@ -205,7 +224,9 @@
   var stand = 'wacht', inBeeld = false, mee = null, loopt = false, laatste = -1, zinNu = -1, knipKlok, oudT = -1;
   var zetKlassen = function(t){
     var aan = {}; AANWIJZINGEN.forEach(function(a){ if (t >= a[0] && t < a[1]) aan[a[2]] = 1; });
+    var slot = gast.classList.contains('c-slot');
     AANWIJZINGEN.forEach(function(a){ gast.classList.toggle(a[2], !!aan[a[2]]); });
+    if (!slot && aan['c-slot'] && inBeeld) knoppenInBeeld();
   };
   var zetZin = function(t){
     var i = -1; for (var k = 0; k < ZINNEN.length; k++) if (t >= ZINNEN[k][0][1] - .06) i = k;
@@ -244,7 +265,7 @@
   // gaat er iets mis, dan komt het gewone filmpje ervoor in de plaats
   var gewoon = function(speel){
     stand = 'gewoon'; [wacht, praat].forEach(function(v){ if (v) { v.pause(); v.removeAttribute('src'); } });
-    gast.classList.remove('leeft', 'wacht', 'knipt', 'aan'); doe.hidden = true; podium.hidden = true; lucht.remove();
+    gast.classList.remove('leeft', 'wacht', 'knipt', 'aan', 'pauze'); AANWIJZINGEN.forEach(function(a){ gast.classList.remove(a[2]); }); podium.hidden = true; lucht.remove(); metFilm();
     if (speel) { var p = film.play(); if (p) p.catch(function(){}); }
   };
   doek.addEventListener('webglcontextlost', function(e){ e.preventDefault(); if (stand !== 'gewoon') gewoon(stand === 'speelt'); });
@@ -275,7 +296,8 @@
     toonBediening(); geluidStand(); if (document.activeElement === start) pauzeKnop.focus({ preventScroll: true }); draai();
   };
   var klaar = function(){
-    stand = 'klaar'; toonBediening(); if (mee) weg(true);
+    stand = 'klaar'; zetKlassen(EIND); toonBediening();           // ook als het beeld haperde, staat het slot er nu
+    if (mee) weg(true); if (inBeeld) knoppenInBeeld();
     if (wacht) { bronNu = wacht; if (inBeeld) speelWacht(); }
   };
   var koppel = function(){
@@ -316,15 +338,6 @@
   tik.addEventListener('click', function(e){
     if (stand === 'wacht') { var y = opDas(punt(e)); if (y !== null) zetKnip(y); knip(); }
     else if (stand === 'speelt') pauzeer(); else if (stand === 'pauze') verder();
-  });
-
-  // doorsturen: het deelmenu van je telefoon, of de link op het klembord
-  var stuur = zoek('.gast-stuur');
-  stuur.addEventListener('click', function(){
-    var link = 'https://veurpruuve.nl/#gastheer', tekst = 'Kijk even wat Zanger Hans x Jo\u00ebl Borelli over Veurpruuve zegt. Donderdag 4 februari 2027, Bavaria Bierhal Eindhoven.';
-    if (navigator.share) { navigator.share({ title: 'Veurpruuve', text: tekst, url: link }).catch(function(){}); return; }
-    var wa = function(){ location.href = 'https://wa.me/?text=' + encodeURIComponent(tekst + ' ' + link); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst + ' ' + link).then(function(){ var oud = stuur.textContent; stuur.textContent = 'Gekopieerd, plak hem maar'; setTimeout(function(){ stuur.textContent = oud; }, 2600); }, wa); else wa();
   });
 
   /* ---------- meelopen: scrol je weg terwijl hij praat, dan gaat hij klein mee ---------- */

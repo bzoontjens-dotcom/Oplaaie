@@ -11,8 +11,14 @@
 .gast-anker{position:absolute;top:0}
 
 /* ---------- het gewone filmpje ---------- */
-.gast:not(.leeft){padding:20px 0 64px}
-.gast:not(.leeft) .gast-kolom{width:min(1120px,100% - 40px);margin:0 auto 26px;text-align:center}
+.gast:not(.leeft){display:flex;flex-direction:column;padding:20px 0 64px}
+.gast:not(.leeft) .gast-kolom{display:contents}
+.gast:not(.leeft) .gast-tekst{width:min(1120px,100% - 40px);margin:0 auto 26px;text-align:center}
+.gast:not(.leeft) .gast-film{order:2}
+.gast.metfilm .gast-doe{padding:22px 20px 0;background:none;text-align:center}      /* onder het filmpje: bestellen en doorsturen */
+.gast.metfilm .gast-begin,.gast.metfilm .gast-nogeens{display:none}
+.gast.metfilm .gast-eind{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.gast.metfilm .gast-eind .btn.lijn{min-height:56px;background:var(--diep);color:var(--ivoor);box-shadow:inset 0 0 0 2px rgba(250,246,238,.6)}
 .gast:not(.leeft) .gast-podium,.gast:not(.leeft) .gast-blad{display:none}
 .gast-film{display:block;width:min(360px,100% - 60px);aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:#0A1538;box-shadow:0 0 0 4px var(--oranje),0 24px 50px rgba(0,0,0,.45)}
 .gast.leeft .gast-film{display:none}
@@ -65,6 +71,16 @@
 .gast.c-slot .gast-eind{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation:gastop .5s var(--veer) .12s both}
 .gast-eind .bestel{min-width:min(100%,300px)}
 .gast-eind .btn.lijn{min-height:46px;padding:10px 17px;font-size:14.5px}
+/* op een telefoon staan bestellen en doorsturen naast elkaar, zodat ze ook met de balken van Chrome in beeld passen */
+@media (max-width:899px){
+  .gast-eind .bestel{min-width:0}
+  .gast-eind .btn.gast-stuur{min-height:56px}
+}
+@media (max-width:599px){
+  .gast.c-slot .gast-eind{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 auto}
+  .gast.c-slot .gast-eind .btn{padding:8px 10px;line-height:1.2}
+  .gast.c-slot .gast-nogeens{grid-column:1/-1;justify-self:center;padding:8px 20px}
+}
 .gast-rond{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--blauw);color:var(--ivoor);cursor:pointer}
 .gast-rond:hover{background:var(--lichtblauw)}
 .gast-rond svg{width:24px;height:24px}

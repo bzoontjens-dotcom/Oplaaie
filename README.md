@@ -70,6 +70,7 @@ Het blok staat in `site/index.html` bij "DE GASTHEER". De bestanden staan in `si
 Goed om te weten:
 
 - Scrol je verder terwijl hij praat, dan loopt hij klein met je mee. Komt de ticketshop in beeld, dan stopt hij, zodat hij niet in de weg zit.
+- Is hij uitgepraat, dan staat "Stuur naar een collega" altijd in beeld: naast de bestelknop op een telefoon, en past dat niet (liggend, of een klein scherm), dan schuift de pagina zelf een stukje op. Ook onder het gewone filmpje staat de knop.
 - "Lees wat hij zegt" toont de hele tekst. Verandert het filmpje, pas dan ook die tekst, `ZINNEN` en `AANWIJZINGEN` aan.
 - Hij zegt zelf "111 euro naar Stichting Lampegat" en "tot negen uur". In beeld staan daarbij de afgesproken regels: € 111,- van elke tafel naar het goede doel, en na 21.00 uur zijn de drankjes voor eigen rekening.
 - Het adres is `/#gastheer`. Het oude adres `/#gordijn` komt op dezelfde plek uit.

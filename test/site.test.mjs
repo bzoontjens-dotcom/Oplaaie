@@ -256,6 +256,11 @@ test('het filmpje van de gastheer: je knipt zijn das door, en dan begint hij', a
   assert.ok(klassen.size >= 18, 'de aanwijzingen staan in het script');
   for (const klasse of klassen) assert.ok(css.includes('.' + klasse), `voor ${klasse} staat geen opmaak in gast.css`);
   assert.match(js, /getElementById\('shop'\)/, 'bij de ticketshop houdt hij zijn mond');
+  // is hij uitgepraat, dan staat de deelknop in beeld, in elke browser en ook bij het gewone filmpje
+  assert.match(blok, /<button class="btn lijn gast-stuur" type="button">/, 'de deelknop');
+  assert.match(js, /aan\['c-slot'\] && inBeeld\) knoppenInBeeld\(\)/, 'bij het slot schuift de deelknop in beeld');
+  assert.match(js, /film\.addEventListener\('ended', knoppenInBeeld\)/, 'ook na het gewone filmpje');
+  assert.ok(js.indexOf("zoek('.gast-stuur')") < js.indexOf('metFilm(); return;'), 'de deelknop werkt ook met animaties uit');
 });
 
 test('zo staat jouw tafel erbij, en de strook met bedrijven', async () => {
